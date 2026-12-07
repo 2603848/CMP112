@@ -1,0 +1,60 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class AutoFire : MonoBehaviour
+{
+    Tower tower;
+
+    GameObject target;
+    float timer = 0.0f;
+    public float Range = 100.0f;
+    // Start is called before the first frame update
+    void Start()
+    {
+        tower = GetComponent<Tower>();
+    }
+
+    GameObject FindTarget()
+    {
+        GameObject[] list;
+        if (tag == "TeamEnemy")
+        {
+            list = GameObject.FindGameObjectsWithTag("TeamPlayer");
+        }
+        else //if (tag == "TeamPlayer")
+        {
+            list = GameObject.FindGameObjectsWithTag("TeamEnemy");
+        }
+
+        float lowestDist = Range;
+        GameObject lowestDistObj = null;
+        for (int i = 0; i < list.Length; i++)
+        {
+            float dist = Vector2.Distance(this.transform.position, list[i].transform.position);
+            if (dist <= lowestDist)
+            {
+                lowestDist = dist;
+                lowestDistObj = list[i];
+            }
+        }
+        return lowestDistObj;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (target == null)
+        {
+            target = FindTarget();
+        }
+
+        if (tower != null && timer > tower.GetCooldown() && target != null)
+        {
+            tower._Fire(target);
+            timer = 0;
+        }
+    }
+}
