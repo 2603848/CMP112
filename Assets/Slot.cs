@@ -5,6 +5,11 @@ using UnityEngine;
 public class Slot : MonoBehaviour
 {
     Tower holding;
+
+    void Assign(Tower tower)
+    {
+        holding = tower;
+    }
     // Start is called before the first frame update
     void Start()
     {

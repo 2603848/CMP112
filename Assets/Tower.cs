@@ -78,7 +78,7 @@ public class Tower : MonoBehaviour
         if (x < 0)
             heading.x = -heading.x;
 
-        rb.velocity = (heading * DesiredForce);
+        rb.linearVelocity = (heading * DesiredForce);
         return spawned;
     }
     public void _Fire(GameObject target)
