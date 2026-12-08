@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemySpawner : MonoBehaviour
+public class Spawner : MonoBehaviour
 {
     public float SpawnTimer = 6.0f;
     bool CanSpawn = true;
@@ -11,6 +11,7 @@ public class EnemySpawner : MonoBehaviour
     public Transform[] SpawnPoints;
 
     public bool spawning = true;
+
     // Start is called before the first frame update
     void Start()
     {
