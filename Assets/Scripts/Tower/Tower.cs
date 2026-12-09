@@ -14,6 +14,10 @@ public class Tower : MonoBehaviour
 
     public float DesiredForce = 100;
 
+    public Sprite sprite;
+    public string Name = "DEFAULT_NAME";
+    public int cost = 10;
+
     public float GetCooldown()
     {
         return FireCooldown;

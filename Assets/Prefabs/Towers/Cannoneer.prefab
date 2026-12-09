@@ -155,3 +155,6 @@ MonoBehaviour:
   BulletPrefab: {fileID: 9083541977474436615, guid: 01188fe3cd4e35847a318e738825a9b8, type: 3}
   spawnPoint: {fileID: 0}
   DesiredForce: 10
+  sprite: {fileID: -2264137105774526637, guid: f666768cea48cee4bbc05822c98e2ccb, type: 3}
+  Name: Canoneer
+  cost: 15

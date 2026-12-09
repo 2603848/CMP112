@@ -7,11 +7,14 @@ public class Player : MonoBehaviour
 {
     static int Money = 0;
 
+    public static List<Slot> slots;
+    public GameObject slotParent;
+
     public static void AddMoney(int amt)
     {
         Money += amt;
     }
-    static bool CanPay(int amt)
+    public static bool CanPay(int amt)
     {
         return (Money >= amt);
     }
@@ -25,9 +28,22 @@ public class Player : MonoBehaviour
         else
             return false;
     }
-        // Start is called before the first frame update
-        void Start()
+    // Start is called before the first frame update
+    void Start()
     {
+        AddMoney(100);
+
+        slots = new List<Slot>();
+        for (int i = 0; i < slotParent.transform.childCount; i++)
+        {
+            GameObject g = slotParent.transform.GetChild(i).gameObject;
+            Slot s = g.GetComponent<Slot>();
+
+            if (s != null)
+            {
+                slots.Add(s);
+            }
+        }
     }
 
     // Update is called once per frame

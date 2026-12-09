@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="SingleTowerBuyElement" src="project://database/Assets/SingleTowerBuyElement.uxml?fileID=9197481963319205126&amp;guid=44318f17d1b40244a8cde4c976266a34&amp;type=3#SingleTowerBuyElement"/>
+    <ui:VisualElement name="row" style="flex-direction: row; width: 100%; margin-right: 0; padding-right: 1%; padding-left: 0;">
+        <ui:Instance template="SingleTowerBuyElement" name="TemplateContainer" style="flex-grow: 1;"/>
+        <ui:Instance template="SingleTowerBuyElement" style="flex-grow: 1;"/>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,18 +1,14 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <ui:Template name="SingleTowerBuyElement" src="project://database/Assets/SingleTowerBuyElement.uxml?fileID=9197481963319205126&amp;guid=44318f17d1b40244a8cde4c976266a34&amp;type=3#SingleTowerBuyElement"/>
+    <ui:Template name="ShopRowTemplate" src="project://database/Assets/ShopRowTemplate.uxml?fileID=9197481963319205126&amp;guid=39b94a0236144a24f8773741510f950a&amp;type=3#ShopRowTemplate"/>
     <ui:VisualElement style="flex-grow: 1; flex-direction: column; margin-top: 1%; margin-right: 1%; margin-bottom: 1%; margin-left: 1%; background-color: rgba(245, 245, 245, 0.502);">
-        <ui:ScrollView horizontal-scroller-visibility="Hidden" name="ScrollView" style="height: 100%; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); margin-top: 1%; margin-right: 1%; margin-bottom: 1%; margin-left: 1%;">
-            <ui:VisualElement name="Row" style="flex-grow: 1; flex-direction: row; width: 100%; margin-right: 0; padding-right: 1%; padding-left: 0;">
-                <ui:Instance template="SingleTowerBuyElement" name="SingleTowerBuyElement" style="margin-right: 1%; width: 50%;"/>
-                <ui:Instance template="SingleTowerBuyElement" name="SingleTowerBuyElement" style="margin-right: 0; width: 50%; margin-top: 0; margin-bottom: 0; margin-left: 0;"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="Row" style="flex-grow: 1; flex-direction: row; width: 100%; margin-right: 0; padding-right: 1%; padding-left: 0;">
-                <ui:Instance template="SingleTowerBuyElement" name="SingleTowerBuyElement" style="margin-right: 1%; width: 50%;"/>
-                <ui:Instance template="SingleTowerBuyElement" name="SingleTowerBuyElement" style="margin-right: 0; width: 50%; margin-top: 0; margin-bottom: 0; margin-left: 0;"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="Row" style="flex-grow: 1; flex-direction: row; width: 100%; margin-right: 0; padding-right: 1%; padding-left: 0;">
-                <ui:Instance template="SingleTowerBuyElement" name="SingleTowerBuyElement" style="margin-right: 1%; width: 50%;"/>
-                <ui:Instance template="SingleTowerBuyElement" name="SingleTowerBuyElement" style="margin-right: 0; width: 50%; margin-top: 0; margin-bottom: 0; margin-left: 0;"/>
+        <ui:VisualElement name="uibuttons" style="flex-grow: 1;">
+            <ui:Button text="Close" name="closeui" style="font-size: 32px;"/>
+        </ui:VisualElement>
+        <ui:ScrollView horizontal-scroller-visibility="Hidden" name="RootList" style="height: 100%; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); margin-top: 1%; margin-right: 1%; margin-bottom: 1%; margin-left: 1%;">
+            <ui:VisualElement name="ShopParent" style="flex-grow: 1;">
+                <ui:Instance template="ShopRowTemplate" name="ShopRowTemplate"/>
+                <ui:Instance template="ShopRowTemplate" name="ShopRowTemplate"/>
+                <ui:Instance template="ShopRowTemplate" name="ShopRowTemplate"/>
             </ui:VisualElement>
         </ui:ScrollView>
     </ui:VisualElement>
