@@ -53,6 +53,10 @@ public class ShopUI : MonoBehaviour
             // 2 elements for each row
             for (int j = i; j < i + 2; j++)
             {
+                // case for odd number of towers present
+                if (j >= s.GetAvailableTowers().Length)
+                    break;
+
                 // Instantiate buy elements
                 VisualElement columnSingleElement = SingleTowerBuyElement.Instantiate();
 
@@ -80,12 +84,15 @@ public class ShopUI : MonoBehaviour
                     Buy(tower, s);
                     HideUIElements();
                 };
+                // odd number of towers available: set the last one to 50% size 
+                if (j == s.GetAvailableTowers().Length - 1 && s.GetAvailableTowers().Length % 2 != 0)
+                {
+                    columnSingleElement.style.flexGrow = 0.5f;
+                }
 
                 rowStart.Add(columnSingleElement);
             }
-
             shopParent.Add(row);
-
         }
 
         // Close UI button callback
