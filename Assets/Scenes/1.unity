@@ -252,7 +252,7 @@ GameObject:
   - component: {fileID: 56544153}
   - component: {fileID: 56544154}
   m_Layer: 0
-  m_Name: PanelRenderer
+  m_Name: SetupPhaseUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -319,7 +319,7 @@ PanelRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   serializedVersion: 1
   m_PanelSettings: {fileID: 11400000, guid: bd9f29edd5bbecc439ec0d502a378141, type: 2}
@@ -719,6 +719,9 @@ MonoBehaviour:
   BulletPrefab: {fileID: 9083541977474436615, guid: 01188fe3cd4e35847a318e738825a9b8, type: 3}
   BulletSpawnPoint: {fileID: 867569186}
   MaxForce: 1000
+  MinAngle: -60
+  MaxAngle: 60
+  MaxDegreesPerSec: 30
 --- !u!1 &503381459
 GameObject:
   m_ObjectHideFlags: 0

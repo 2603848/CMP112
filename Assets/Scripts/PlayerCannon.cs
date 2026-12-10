@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEditor.FilePathAttribute;
 
 public class PlayerCannon : MonoBehaviour
 {
@@ -25,6 +25,10 @@ public class PlayerCannon : MonoBehaviour
 
     public float MaxForce = 10.0f;
 
+    public float MinAngle = -60;
+    public float MaxAngle = 60;
+    public float MaxDegreesPerSec = 90;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -37,7 +41,12 @@ public class PlayerCannon : MonoBehaviour
 
         Vector2 desiredVec = thisPos - mousePos;
 
-        transform.rotation = Quaternion.FromToRotation(thisPos, desiredVec);
+        // DeltaAngle to transform to between -180,180 rather than 0-360  
+        float newZ = Mathf.DeltaAngle(0f, Quaternion.FromToRotation(thisPos, desiredVec).eulerAngles.z);
+        newZ = Mathf.Clamp(newZ, MinAngle, MaxAngle);
+
+        float moveTowards = Mathf.MoveTowardsAngle(transform.eulerAngles.z, newZ, MaxDegreesPerSec * Time.deltaTime);
+        transform.localRotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, moveTowards);
 
     }
     void SetSliderPosition(Vector2 pos)
