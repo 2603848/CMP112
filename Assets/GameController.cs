@@ -1,0 +1,93 @@
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.Android;
+using UnityEngine.UIElements;
+using static UnityEngine.Rendering.DebugUI;
+
+public class GameController : MonoBehaviour
+{
+    public enum State
+    { 
+        Setup,
+        Wave
+    }
+
+
+
+    public WaveSpawner waveSpawner;
+
+    static GameController instance;
+
+    public PanelRenderer SetupPhaseUI;
+
+    int currentWave = 0;
+    State state;
+
+    public static State GameState { 
+        get
+        {
+            return instance.state;
+        } 
+        private set 
+        { 
+            instance.state = GameState; 
+        }
+    }
+
+    public static void StartWave()
+    {
+        SetState(State.Wave);
+        instance.waveSpawner.StartWave();
+    }
+
+    public static void EndWave()
+    {
+        SetState(State.Setup);
+    }
+    static void SetState(State _state)
+    {
+        instance.state = _state;
+
+        if (GameState == State.Setup)
+        {
+            // show UI for the start wave button
+            instance.SetupPhaseUI.gameObject.SetActive(true);
+        }
+        if (GameState == State.Wave)
+        {
+            // hide UI for the start wave button
+            instance.SetupPhaseUI.gameObject.SetActive(false);
+        }
+    }
+    void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
+    {
+        UnityEngine.UIElements.Button button = root.Query<UnityEngine.UIElements.Button>("startround");
+        
+        // register callback to start wave and disable this UI for now
+        button.clicked += () => {
+            StartWave();
+            SetupPhaseUI.gameObject.SetActive(false);
+        };
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        if (instance != null)
+        {
+            Debug.LogError("Multiple game controllers in one instance!");
+        }
+
+        instance = this;
+        instance.waveSpawner.GenerateWave(12345);
+
+        SetupPhaseUI.RegisterUIReloadCallback(OnUIReload);
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
