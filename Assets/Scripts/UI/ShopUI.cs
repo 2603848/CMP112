@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -13,13 +15,22 @@ public class ShopUI : MonoBehaviour
     public VisualTreeAsset SingleTowerBuyElement;
     public VisualTreeAsset ShopRowElement;
 
+    bool ShopUIOpen = false;
+
     // Current Slot we are rendering
     Slot rendering;
 
     void HideUIElements()
     {
         Panel.gameObject.SetActive(false);
+        ShopUIOpen = false;
     }
+    void OpenShopUI(Slot s)
+    {
+        StartCoroutine(ShowUI(s.GetTower(), s));
+        ShopUIOpen = true;
+    }
+
     // Callback for PanelRenderer; this is here as we can't(? I think?) get the VisualElement root otherwise
     void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
     {
@@ -104,7 +115,7 @@ public class ShopUI : MonoBehaviour
 
     }
 
-    void ShowUI(Tower currentTower, Slot clickedOn)
+    IEnumerator ShowUI(Tower currentTower, Slot clickedOn)
     {
         HideUIElements();
         if (currentTower == null)
@@ -112,7 +123,11 @@ public class ShopUI : MonoBehaviour
             // callback OnGuiReload is the only way to get into the VisualElement tree, so that's where the actual building of the UI happens
             rendering = clickedOn;
             Panel.visualTreeAsset = BuyingNewTowerAsset;
-
+            
+            // if the mouse is placed over a button as the UI loads, that button is immediately pressed
+            // Might be possible to find a better solution to this?
+            yield return new WaitForEndOfFrame();
+            
             // okay this looks weird but:
             // https://docs.unity.com/en-us/engine/6000.5/manual/uitoolkits/uielements/uie-support-for-runtime-ui/uie-render-runtime-ui/panel-renderer-component
             // "If you assign or change the PanelSettings or VisualTreeAsset properties, the Panel Renderer marks itself as dirty and reloads the UI"
@@ -124,6 +139,7 @@ public class ShopUI : MonoBehaviour
             Panel.gameObject.SetActive(true);
 
         }
+        yield return null;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -136,15 +152,18 @@ public class ShopUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            foreach (Slot s in Player.slots)
+        if (ShopUIOpen == false)
+        { 
+            if (Input.GetMouseButtonDown(0))
             {
-                Bounds b = s.GetBounds();
-                Vector2 point = Camera.main.ScreenToWorldPoint(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
-                if (s.GetBounds().Contains(point))
+                foreach (Slot s in Player.slots)
                 {
-                    ShowUI(s.GetTower(),s);
+                    Bounds b = s.GetBounds();
+                    Vector2 point = Camera.main.ScreenToWorldPoint(new Vector2(Input.mousePosition.x, Input.mousePosition.y));
+                    if (s.GetBounds().Contains(point))
+                    {
+                        OpenShopUI(s);
+                    }
                 }
             }
         }
