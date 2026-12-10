@@ -7,7 +7,7 @@
                 </Bindings>
             </ui:Label>
             <ui:Image source="project://database/Assets/sprites/UI/Elements/money.aseprite?fileID=-8328923581568760697&amp;guid=f666768cea48cee4bbc05822c98e2ccb&amp;type=3#money" style="height: 106px; width: 100px;"/>
-            <ui:ProgressBar title="" name="waveprogress" data-source-type="HUDData, Assembly-CSharp" data-source-path="waveProgress" style="flex-grow: 1; justify-content: center;">
+            <ui:ProgressBar value="22" title="" name="waveprogress" style="flex-grow: 1; justify-content: space-around;">
                 <Bindings>
                     <ui:DataBinding property="value" data-source-path="waveProgress" data-source-type="HUDData, Assembly-CSharp" binding-mode="ToTarget"/>
                 </Bindings>
