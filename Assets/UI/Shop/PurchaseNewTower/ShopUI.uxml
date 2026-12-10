@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <ui:Template name="ShopRowTemplate" src="project://database/Assets/UI/Shop/PurchaseNewTower/ShopRowTemplate.uxml?fileID=9197481963319205126&amp;guid=39b94a0236144a24f8773741510f950a&amp;type=3#ShopRowTemplate"/>
-    <ui:VisualElement style="flex-grow: 1; height: 100px;"/>
+    <ui:VisualElement style="flex-grow: 1; height: 200px;"/>
     <ui:VisualElement style="flex-grow: 1; flex-direction: column; margin-top: 1%; margin-right: 1%; margin-bottom: 1%; margin-left: 1%; background-color: rgba(245, 245, 245, 0.502);">
         <ui:VisualElement name="uibuttons" style="flex-grow: 1;">
             <ui:Button text="Close" name="closeui" style="font-size: 32px;"/>

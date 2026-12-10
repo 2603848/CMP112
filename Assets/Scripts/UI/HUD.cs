@@ -7,6 +7,9 @@ public class HUDData
 {
     [CreateProperty]
     public string money;
+
+    [CreateProperty]
+    public float waveProgress;
 }
 
 
@@ -22,24 +25,35 @@ public class HUD : MonoBehaviour
     {
         // https://docs.unity.com/en-us/engine/6000.6/manual/best-practice-guides/bpg-uiad-index/data-binding
         Label money = root.Query<Label>("money");
-        DataBinding binding = new DataBinding
+        DataBinding moneyBinding = new DataBinding
         {
-            dataSource = data.money,
+            // dataSource points to the instance of the class
+            dataSource = data,
+            // and datasourcepath points to the name of the member in that class
+            dataSourcePath = new PropertyPath("money"),
             bindingMode = BindingMode.ToTarget
         };
+        money.SetBinding("text", moneyBinding);
 
-        money.SetBinding("text", binding);
+
+        ProgressBar waveProgress = root.Query<ProgressBar>("waveprogress");
+        DataBinding progressBinding = new DataBinding
+        {
+            dataSource = instance.data,
+            dataSourcePath = new PropertyPath("waveProgress"),
+            bindingMode = BindingMode.ToTarget
+        };
+        waveProgress.SetBinding("value", progressBinding);
+
     }
 
-
+    public static void UpdateWaveProgress(float amt)
+    {
+        instance.data.waveProgress = Mathf.Clamp(amt * 100,0,100);
+    }
     public static void UpdateMoney(int amt)
     {
         instance.data.money = amt.ToString();
-
-        PanelSettings p = instance.HUDPanel.panelSettings;
-        instance.HUDPanel.panelSettings = null;
-        instance.HUDPanel.panelSettings = p;
-
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
