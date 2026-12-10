@@ -10,17 +10,18 @@ public class CameraController : MonoBehaviour
 
     public float MaxSpeed = 24;
 
+    Vector3 startPos;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        startPos = this.transform.position;
     }
 
-    // Update is called once per frame
-    void Update()
+    void MoveCamOnMouse()
     {
         Vector2 mouse = Input.mousePosition;
-        
+
         // Get mouse position normalised to (-1, 1)
         float normalisedX = (mouse.x) / Screen.width * 2 - 1;
         float normalisedY = (mouse.y) / Screen.height * 2 - 1;
@@ -36,5 +37,21 @@ public class CameraController : MonoBehaviour
 
         Vector3 lerped = new Vector3(Mathf.MoveTowards(transform.position.x, newPos.x, percentMoveX), Mathf.MoveTowards(transform.position.y, newPos.y, percentMoveY), this.transform.position.z);
         Camera.main.transform.position = lerped;
+    }
+
+    void MoveCamToPosition(Vector3 pos)
+    {
+        this.transform.position = Vector3.MoveTowards(this.transform.position, pos, 3 * Time.unscaledDeltaTime);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (GameController.GameState == GameController.State.Wave)
+            MoveCamOnMouse();
+        else
+        {
+            MoveCamToPosition(startPos);
+        }
     }
 }
