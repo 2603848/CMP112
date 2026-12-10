@@ -10,7 +10,7 @@ public class Spawner : MonoBehaviour
 
     public Transform[] SpawnPoints;
 
-    public bool spawning = true;
+    public bool spawning = false;
 
     // Start is called before the first frame update
     void Start()
@@ -39,6 +39,15 @@ public class Spawner : MonoBehaviour
             CanSpawn = false;
             SpawnRandom();
             Invoke(nameof(ResetSpawnTimer), SpawnTimer);
+        }
+    }
+    public void ToggleSpawning(bool shouldSpawn)
+    {
+        spawning = shouldSpawn;
+
+        if (shouldSpawn == false)
+        {
+            CancelInvoke();
         }
     }
 }

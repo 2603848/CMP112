@@ -15,6 +15,7 @@ public class GameController : MonoBehaviour
 
 
     public WaveSpawner waveSpawner;
+    public Spawner starSpawner;
 
     static GameController instance;
 
@@ -52,11 +53,13 @@ public class GameController : MonoBehaviour
         {
             // show UI for the start wave button
             instance.SetupPhaseUI.gameObject.SetActive(true);
+            instance.starSpawner.ToggleSpawning(false);
         }
         if (GameState == State.Wave)
         {
             // hide UI for the start wave button
             instance.SetupPhaseUI.gameObject.SetActive(false);
+            instance.starSpawner.ToggleSpawning(true);
         }
     }
     void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
