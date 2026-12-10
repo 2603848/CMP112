@@ -133,7 +133,7 @@ public class WaveSpawner : MonoBehaviour
             // get random between 0..total
             double sampled = (rng.NextDouble() * total);
 
-            if (sampled < enemies[i].GetChanceForDifficultyLevel(difficulty))
+            if (sampled <= enemies[i].GetChanceForDifficultyLevel(difficulty))
             {
                 return enemies[i];
             }
@@ -188,6 +188,11 @@ public class WaveSpawner : MonoBehaviour
 
                 ShouldSpawn = false;
             }
+            HUD.UpdateWaveProgress(timer / waveLengthSeconds);
+        }
+        else
+        {
+            HUD.UpdateWaveProgress(1);
         }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
