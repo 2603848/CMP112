@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Android;
@@ -21,18 +22,30 @@ public class GameController : MonoBehaviour
 
     public PanelRenderer SetupPhaseUI;
 
+    float Timescale = 1.0f;
+
     int currentWave = 0;
+
+
     State state;
 
-    public static State GameState { 
+    public static State GameState
+    {
         get
         {
             return instance.state;
-        } 
-        private set 
-        { 
-            instance.state = GameState; 
         }
+        private set
+        {
+            SetState(value);
+        }
+    }
+
+    public static void SetTimescale(float timescale)
+    {
+        DOTween.defaultTimeScaleIndependent = true;
+        DOTween.To(() => instance.Timescale,
+             x => instance.Timescale = x, timescale, 0.5f).SetEase(Ease.InOutCubic);
     }
 
     public static void StartWave()
@@ -54,12 +67,16 @@ public class GameController : MonoBehaviour
             // show UI for the start wave button
             instance.SetupPhaseUI.gameObject.SetActive(true);
             instance.starSpawner.ToggleSpawning(false);
+
+            SetTimescale(0);
         }
         if (GameState == State.Wave)
         {
             // hide UI for the start wave button
             instance.SetupPhaseUI.gameObject.SetActive(false);
             instance.starSpawner.ToggleSpawning(true);
+
+            SetTimescale(1.0f);
         }
     }
     void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
@@ -80,9 +97,11 @@ public class GameController : MonoBehaviour
         {
             Debug.LogError("Multiple game controllers in one instance!");
         }
-
+        
         instance = this;
         instance.waveSpawner.GenerateWave(12345);
+
+        GameState = State.Setup;
 
         SetupPhaseUI.RegisterUIReloadCallback(OnUIReload);
 
@@ -91,6 +110,6 @@ public class GameController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        Time.timeScale = Timescale;
     }
 }
