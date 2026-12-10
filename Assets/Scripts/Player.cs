@@ -5,7 +5,17 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    static int Money = 0;
+    static int _Money = 0;
+
+    static int Money { 
+        get {
+            return _Money; 
+        } 
+        set { 
+            _Money = value; 
+            HUD.UpdateMoney(_Money); 
+        }
+    }
 
     public static List<Slot> slots;
     public GameObject slotParent;
@@ -49,6 +59,5 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
     }
 }
