@@ -534,6 +534,7 @@ MonoBehaviour:
   waveSpawner: {fileID: 1082225350}
   starSpawner: {fileID: 1018974043}
   SetupPhaseUI: {fileID: 56544154}
+  LossScreen: {fileID: 102900000, guid: d9a878c664893f148a47cd009fe2018f, type: 3}
 --- !u!4 &347839766
 Transform:
   m_ObjectHideFlags: 0
@@ -1807,10 +1808,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1107151230}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4cef7197ed2ce9b4fad445bb9a4b61bf, type: 3}
+  m_Script: {fileID: 11500000, guid: 99e4afbb0b3111247a0832c3e2f42de1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  MaxHP: 1000
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthComponent
+  MaxHP: 50
   healthBar: {fileID: 847891620}
 --- !u!1 &1271603975
 GameObject:

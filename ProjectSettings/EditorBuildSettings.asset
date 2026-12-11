@@ -11,4 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: b8b1811a2343d8345ac6286c5462f924
+  - enabled: 1
+    path: Assets/Scenes/game.unity
+    guid: 1d2dcac7647ee124885949618230091d
+  - enabled: 1
+    path: Assets/Scenes/LossScreen.unity
+    guid: d9a878c664893f148a47cd009fe2018f
   m_configObjects: {}

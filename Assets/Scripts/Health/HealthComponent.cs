@@ -2,10 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-class HealthComponent : MonoBehaviour, IHasHealth
+public class HealthComponent : MonoBehaviour, IHasHealth
 {
     float _hp;
-    float HP
+    protected float HP
     {
         get { return _hp; }
         set
@@ -34,6 +34,10 @@ class HealthComponent : MonoBehaviour, IHasHealth
         {
             GameObject.Destroy(this.gameObject);
         }
+    }
+    float IHasHealth.GetHealth()
+    {
+        return HP;
     }
     void UpdateHPBar()
     {

@@ -1,7 +1,9 @@
 using DG.Tweening;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Android;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using static UnityEngine.Rendering.DebugUI;
 
@@ -10,7 +12,8 @@ public class GameController : MonoBehaviour
     public enum State
     { 
         Setup,
-        Wave
+        Wave,
+        Loss
     }
 
 
@@ -26,6 +29,7 @@ public class GameController : MonoBehaviour
 
     int currentWave = 0;
 
+    public SceneAsset LossScreen;
 
     State state;
 
@@ -58,6 +62,15 @@ public class GameController : MonoBehaviour
     {
         SetState(State.Setup);
     }
+    public static void Lose()
+    {
+        SetState(GameController.State.Loss);
+    }
+    void GoToLossScreen()
+    {
+        SceneManager.LoadScene(instance.LossScreen.name, LoadSceneMode.Single);
+    }
+
     static void SetState(State _state)
     {
         instance.state = _state;
@@ -77,6 +90,10 @@ public class GameController : MonoBehaviour
             instance.starSpawner.ToggleSpawning(true);
 
             SetTimescale(1.0f);
+        }
+        if (GameState == State.Loss)
+        {
+            instance.Invoke(nameof(GoToLossScreen), 0.5f);
         }
     }
     void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)

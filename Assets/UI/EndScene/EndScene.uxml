@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainStylesheet.uss?fileID=7433441132597879392&amp;guid=9df6d265ff567d545a923f66c076ee83&amp;type=3#MainStylesheet"/>
+    <ui:VisualElement style="flex-grow: 1;">
+        <ui:VisualElement name="spacer" style="flex-grow: 1;"/>
+        <ui:Button text="Try again?" name="restartbutton" class="MenuButton" style="font-size: 64px; width: 50%; align-self: flex-end; margin-right: 2%; margin-left: 2%; -unity-text-align: middle-right; height: 20%; padding-right: 64px;"/>
+    </ui:VisualElement>
+</ui:UXML>
