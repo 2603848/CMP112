@@ -1,6 +1,8 @@
+using DG.Tweening;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms;
 using UnityEngine.UIElements;
 
 public class MainMenu : MonoBehaviour
@@ -9,15 +11,32 @@ public class MainMenu : MonoBehaviour
 
     public SceneAsset Game;
 
+    public SpriteRenderer FullscreenHideTransition;
+    public AnimationCurve FullscreenHideTransitionCurve;
+
+    void MoveToGame()
+    {
+        SceneManager.LoadScene(Game.name, LoadSceneMode.Single);
+    }
     void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
     {
         Button startGame = root.Query<Button>("startgame");
         Button options = root.Query<Button>("options");
         Button exit = root.Query<Button>("exit");
 
+
         startGame.clicked += () =>
         {
-            SceneManager.LoadScene(Game.name, LoadSceneMode.Single);
+            DOTween.To(() => FullscreenHideTransition.color,
+                x => FullscreenHideTransition.color = x, 
+                new Color(FullscreenHideTransition.color.r, FullscreenHideTransition.color.g, FullscreenHideTransition.color.b, 1.0f), 
+                0.5f).SetEase(FullscreenHideTransitionCurve);
+
+            DOTween.To(() => 0,
+                x => root.style.translate = new Vector3(-800 * x, 0, 0), 1.0f, 0.5f).SetEase(FullscreenHideTransitionCurve);
+
+
+            Invoke(nameof(MoveToGame), 1); 
         };
 
         options.clicked += () =>
