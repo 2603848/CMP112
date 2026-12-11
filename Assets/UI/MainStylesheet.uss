@@ -1,0 +1,43 @@
+VisualElement {
+}
+
+.MenuButton {
+    background-color: rgb(155, 173, 183);
+    color: rgb(45, 45, 45);
+    padding: 16px 32px;
+    font-size: 48px;
+    -unity-text-align: middle-left;
+    -unity-font-style: bold;
+    margin-top: 2%;
+    margin-right: 10%;
+    margin-bottom: 2%;
+    margin-left: 0%;
+    border-bottom-left-radius: 9px;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+    border-left-color: rgb(45, 45, 45);
+    border-right-color: rgb(45, 45, 45);
+    border-top-color: rgb(45, 45, 45);
+    border-bottom-color: rgb(45, 45, 45);
+    border-top-width: 1px;
+    border-right-width: 3px;
+    border-bottom-width: 6px;
+    border-left-width: 1px;
+}
+
+.MenuButton:hover {
+    padding: 16px 32px;
+    background-color: rgb(188, 203, 212);
+}
+
+.MenuButton:active {
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    border-left-color: rgba(45, 45, 45, 0.502);
+    border-right-color: rgba(45, 45, 45, 0.502);
+    border-top-color: rgba(45, 45, 45, 0.502);
+    border-bottom-color: rgba(45, 45, 45, 0.502);
+}
