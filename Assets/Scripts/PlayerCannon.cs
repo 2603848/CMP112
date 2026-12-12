@@ -31,6 +31,7 @@ public class PlayerCannon : MonoBehaviour
 
     // To mask the upper section of the roof only if the cannon is pointing downwards
     public SpriteMask UpperMask;
+    public float AngleToApplyUpperMaskAt = -5;
 
     // Start is called before the first frame update
     void Start()
@@ -82,11 +83,12 @@ public class PlayerCannon : MonoBehaviour
 
     }
 
+    // Applies the upper (roof) mask if the angle is < (delta)
+    // This is necessary as otherwise it is rendering above the roof and looks wrong
     void ApplyMaskIfRotatedDownwards()
     {
         float z = Mathf.DeltaAngle(0f, this.transform.eulerAngles.z);
-        Debug.Log(z);
-        if (z > -5)
+        if (z > AngleToApplyUpperMaskAt)
         {
             UpperMask.renderingLayerMask = 255;
         }
