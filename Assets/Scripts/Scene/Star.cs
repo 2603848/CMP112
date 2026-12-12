@@ -10,6 +10,23 @@ public class Star : MonoBehaviour
     public float MinTimeToTwinkle = 4.0f;
     public float MaxTimeToTwinkle = 10.0f;
 
+    float gizmoSize = 0.25f;
+
+    // draw gizmo for editor positioning
+    private void OnDrawGizmos()
+    {
+#if UNITY_EDITOR
+        Gizmos.color = new Color(1.0f,0.95f,0.6f);
+        Gizmos.matrix = transform.localToWorldMatrix;
+        Gizmos.DrawLine(Vector3.zero, new Vector3(gizmoSize, 0, 1));
+        Gizmos.DrawLine(Vector3.zero, new Vector3(-gizmoSize, 0, 1));
+
+        Gizmos.DrawLine(Vector3.zero, new Vector3(0, gizmoSize, 1));
+        Gizmos.DrawLine(Vector3.zero, new Vector3(0, -gizmoSize, 1));
+
+        Gizmos.DrawSphere(Vector3.zero, gizmoSize / 4.0f);
+#endif
+    }
 
     float GetNextTwinkleTime()
     {
