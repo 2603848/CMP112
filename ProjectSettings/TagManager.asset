@@ -43,13 +43,13 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Foreground
+  - name: Background
     uniqueID: 955032215
     locked: 0
   - name: Midground
     uniqueID: 110934841
     locked: 0
-  - name: Background
+  - name: Foreground
     uniqueID: 2279685075
     locked: 0
   m_RenderingLayers:
