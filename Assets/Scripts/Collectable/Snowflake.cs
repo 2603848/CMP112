@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Star : MonoBehaviour
+public class Snowflake : MonoBehaviour
 {
     public int BitsGiven = 10;
     Rigidbody2D rigidBody;
