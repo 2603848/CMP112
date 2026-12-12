@@ -1,0 +1,35 @@
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.SocialPlatforms;
+
+public class SnowballBullet : Bullet
+{
+    public SpriteRenderer spriteRenderer;
+    public GameObject pivot;
+
+    Tween tweenScale;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        Vector3 to = pivot.transform.localScale;
+        Vector3 from = new Vector3(0,0 , 0);
+
+        pivot.transform.localScale = from;
+
+        tweenScale = DOTween.To(() => from,
+             x => pivot.transform.localScale = x, to, 0.1f).SetEase(Ease.InOutCubic);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    private void OnDestroy()
+    {
+        if (tweenScale != null)
+            tweenScale.Kill();
+    }
+}
