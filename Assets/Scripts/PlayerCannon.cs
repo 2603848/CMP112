@@ -24,6 +24,7 @@ public class PlayerCannon : MonoBehaviour
     public Transform BulletSpawnPoint;
 
     public float MaxForce = 10.0f;
+    public float MaxTorque = 5.0f;
 
     public float MinAngle = -60;
     public float MaxAngle = 60;
@@ -77,7 +78,10 @@ public class PlayerCannon : MonoBehaviour
         Vector3 forward = Quaternion.Euler(0, 0, angle) * transform.right;
 
         Vector3 force = forward * (AmountCharged * MaxForce);
-        bullet.GetComponent<Rigidbody2D>().AddForce(force);
+
+        Rigidbody2D rbBullet = bullet.GetComponent<Rigidbody2D>();
+        rbBullet.AddForce(force);
+        rbBullet.AddTorque(-AmountCharged * MaxTorque);
 
         AmountCharged = 0;
 
