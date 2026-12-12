@@ -29,6 +29,9 @@ public class PlayerCannon : MonoBehaviour
     public float MaxAngle = 60;
     public float MaxDegreesPerSec = 90;
 
+    // To mask the upper section of the roof only if the cannon is pointing downwards
+    public SpriteMask UpperMask;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -79,11 +82,25 @@ public class PlayerCannon : MonoBehaviour
 
     }
 
+    void ApplyMaskIfRotatedDownwards()
+    {
+        float z = Mathf.DeltaAngle(0f, this.transform.eulerAngles.z);
+        Debug.Log(z);
+        if (z > -5)
+        {
+            UpperMask.renderingLayerMask = 255;
+        }
+        else
+        {
+            UpperMask.renderingLayerMask = 0;
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
         RotateToMouse();
-
+        ApplyMaskIfRotatedDownwards();
         if (Input.GetMouseButton(0))
         {
             ChargeShot();
