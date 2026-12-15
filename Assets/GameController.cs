@@ -33,6 +33,8 @@ public class GameController : MonoBehaviour
 
     State state;
 
+    public AudioSource music;
+
     public static State GameState
     {
         get
@@ -89,7 +91,11 @@ public class GameController : MonoBehaviour
             instance.SetupPhaseUI.gameObject.SetActive(false);
             instance.starSpawner.ToggleSpawning(true);
 
+            instance.music.time = 0;
+            instance.music.Play();
+
             SetTimescale(1.0f);
+
         }
         if (GameState == State.Loss)
         {
