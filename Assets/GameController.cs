@@ -35,6 +35,8 @@ public class GameController : MonoBehaviour
 
     public AudioSource music;
 
+    public Cat cat;
+
     public static State GameState
     {
         get
@@ -96,6 +98,8 @@ public class GameController : MonoBehaviour
 
             SetTimescale(1.0f);
 
+            // trigger cat move in
+            instance.cat.TriggerWalkIn();
         }
         if (GameState == State.Loss)
         {
