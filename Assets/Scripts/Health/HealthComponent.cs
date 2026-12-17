@@ -5,6 +5,7 @@ using UnityEngine;
 public class HealthComponent : MonoBehaviour, IHasHealth
 {
     float _hp;
+    public Animator animator;
     protected float HP
     {
         get { return _hp; }
@@ -21,9 +22,21 @@ public class HealthComponent : MonoBehaviour, IHasHealth
 
     public HealthBar healthBar;
 
+    void SetAnimatorHP()
+    {
+        // set as a percent of max health
+        if (animator != null)
+            animator.SetFloat("health", HP / MaxHP);
+
+    }
+
     public void Start()
     {
         HP = MaxHP;
+        // if we haven't set in inspector
+        if (animator == null)
+            animator = GetComponent<Animator>();
+        SetAnimatorHP();
     }
 
     void IHasHealth.Damage(float dmg)
@@ -34,6 +47,7 @@ public class HealthComponent : MonoBehaviour, IHasHealth
         {
             GameObject.Destroy(this.gameObject);
         }
+        SetAnimatorHP();
     }
     float IHasHealth.GetHealth()
     {

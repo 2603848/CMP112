@@ -150,7 +150,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cef7197ed2ce9b4fad445bb9a4b61bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MaxHP: 1000
+  animator: {fileID: 8746595010351129955}
+  MaxHP: 100
   healthBar: {fileID: 0}
 --- !u!114 &-2351297148260562483
 MonoBehaviour:
