@@ -110,8 +110,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 10
   CanDamageTimer: 0.2
-  DamageSelf: 1
-  SelfDamage: 100000
+  DamageSelf: 0
+  SelfDamage: 0
 --- !u!114 &5856652910400423837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,6 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cef7197ed2ce9b4fad445bb9a4b61bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: 0}
   MaxHP: 1
   healthBar: {fileID: 0}
 --- !u!58 &6216338304767363246

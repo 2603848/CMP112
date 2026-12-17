@@ -9,8 +9,6 @@ public class DamageOnHit : MonoBehaviour
     // 'iframes' counting on this object rather than the other one
     public float CanDamageTimer = 0.2f;
 
-    public bool DamageSelf = true;
-    public float SelfDamage = 100000;
     // Start is called before the first frame update
     void Start()
     {
@@ -26,7 +24,10 @@ public class DamageOnHit : MonoBehaviour
     {
         CanDamage = true;
     }
+    public void SetIFrames()
+    {
 
+    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
 
@@ -57,14 +58,6 @@ public class DamageOnHit : MonoBehaviour
                     health.Damage(damage);
                     CanDamage = false;
                     this.Invoke(nameof(ResetDamageTimer), CanDamageTimer);
-
-                    if (DamageSelf)
-                    {
-                        IHasHealth thisObjectHealth = this.gameObject.GetComponent<IHasHealth>();
-                        if (thisObjectHealth != null)
-                            thisObjectHealth.Damage(SelfDamage);
-                    }
-                                                        
                 }
             }
         }
