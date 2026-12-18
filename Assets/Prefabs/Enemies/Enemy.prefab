@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3386449336463314417}
   - component: {fileID: 6826774427588995509}
   - component: {fileID: 386123504891217702}
+  - component: {fileID: 375745323297165412}
   m_Layer: 9
   m_Name: Enemy
   m_TagString: TeamEnemy
@@ -106,6 +107,8 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 0f4c796216bdab1419914f5f8873032a, type: 3}
     - {fileID: 8300000, guid: 3fff16737101f29478d5933ddbce29f5, type: 3}
     - {fileID: 8300000, guid: 2ea5cd223509f4649864f61c4df7cce2, type: 3}
+  AudioPitchRandomValue: 0.2
+  AudioVolumeRandomValue: 0.1
   MaxHP: 100
   healthBar: {fileID: 0}
 --- !u!114 &6826774427588995509
@@ -158,6 +161,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.32
+--- !u!114 &375745323297165412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5326063549093831574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8991f260c82f4fb4ca829062232b6280, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioArrayPlayer
 --- !u!1 &6460154211228220039
 GameObject:
   m_ObjectHideFlags: 0
