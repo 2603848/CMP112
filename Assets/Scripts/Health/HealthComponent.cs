@@ -6,6 +6,8 @@ public class HealthComponent : MonoBehaviour, IHasHealth
 {
     float _hp;
     public Animator animator;
+
+    public GameObject sprite;
     protected float HP
     {
         get { return _hp; }
@@ -21,6 +23,7 @@ public class HealthComponent : MonoBehaviour, IHasHealth
     public float MaxHP = 1000;
 
     public HealthBar healthBar;
+
 
     void SetAnimatorHP()
     {
@@ -45,9 +48,32 @@ public class HealthComponent : MonoBehaviour, IHasHealth
 
         if (HP <= 0)
         {
+            
+            if (animator && animator.HasParameter("death"))
+            {
+                animator.SetTrigger("death");
+            }
+            // remove the sprite from this object's tree, so that we can destroy this gameobject, and still have the death animation stick around
+            if (sprite)
+            { 
+                sprite.transform.parent = null;
+                Rigidbody2D rigid = sprite.AddComponent<Rigidbody2D>();
+                rigid.includeLayers = LayerMask.GetMask("floor");
+                rigid.excludeLayers = (~0) & ~LayerMask.GetMask("floor");
+                rigid.freezeRotation = true;
+
+
+                CircleCollider2D collider = sprite.AddComponent<CircleCollider2D>();
+                CircleCollider2D thisCollider = GetComponent<CircleCollider2D>();
+                collider.radius = thisCollider.radius;
+                collider.offset = thisCollider.offset;
+
+            }
             GameObject.Destroy(this.gameObject);
+            return;
         }
-        SetAnimatorHP();
+        else
+            SetAnimatorHP();
     }
     float IHasHealth.GetHealth()
     {
