@@ -94,10 +94,12 @@ public class PlayerCannon : MonoBehaviour
         float z = Mathf.DeltaAngle(0f, this.transform.eulerAngles.z);
         if (z > AngleToApplyUpperMaskAt)
         {
+            // everything
             UpperMask.renderingLayerMask = 255;
         }
         else
         {
+            // nothing
             UpperMask.renderingLayerMask = 0;
         }
     }
