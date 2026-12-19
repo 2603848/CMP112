@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+    public AudioClipArray[] OnHitSounds;
+    public AudioSource audioSource;
+
     // Start is called before the first frame update
     void Start()
     {

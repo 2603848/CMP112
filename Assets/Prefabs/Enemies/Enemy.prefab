@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b5da5799e6bd90458032bc7d40bcef6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ConstantForce: 10
+  ConstantForce: 6
   animator: {fileID: 4240729419743421908}
 --- !u!50 &8332511136224718267
 Rigidbody2D:
@@ -74,7 +74,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
@@ -141,7 +141,7 @@ CircleCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

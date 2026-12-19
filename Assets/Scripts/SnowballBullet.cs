@@ -1,4 +1,5 @@
 using DG.Tweening;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.SocialPlatforms;
 
@@ -19,6 +20,11 @@ public class SnowballBullet : Bullet
 
         tweenScale = DOTween.To(() => from,
              x => pivot.transform.localScale = x, to, 0.1f).SetEase(Ease.InOutCubic);
+
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     }
 
     // Update is called once per frame
@@ -31,5 +37,9 @@ public class SnowballBullet : Bullet
     {
         if (tweenScale != null)
             tweenScale.Kill();
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        AudioArrayPlayer.PlaySoundLinearLevel(audioSource, OnHitSounds, 1.0f, audioSource.volume, 1.0f);
     }
 }

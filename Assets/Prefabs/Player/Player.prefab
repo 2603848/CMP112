@@ -681,7 +681,7 @@ MonoBehaviour:
   PercentToMoveBack: 0
   SpriteObj: {fileID: 2358162283206835496}
   armEnd: {fileID: 3951852042080902147}
-  BulletPrefab: {fileID: 9083541977474436615, guid: 01188fe3cd4e35847a318e738825a9b8, type: 3}
+  BulletPrefab: {fileID: 1794924412554145311, guid: 01188fe3cd4e35847a318e738825a9b8, type: 3}
   BulletSpawnPoint: {fileID: 436913011439036663}
   MaxForce: 1000
   MaxTorque: 500
