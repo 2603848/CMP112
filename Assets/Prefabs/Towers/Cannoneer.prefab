@@ -77,9 +77,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: 110934841
+  m_SortingLayer: 2
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cannoner
   FireCooldown: 0.6
-  BulletPrefab: {fileID: 9083541977474436615, guid: 01188fe3cd4e35847a318e738825a9b8, type: 3}
+  BulletPrefab: {fileID: 1794924412554145311, guid: 01188fe3cd4e35847a318e738825a9b8, type: 3}
   spawnPoint: {fileID: 0}
   DesiredForce: 10
   sprite: {fileID: -2264137105774526637, guid: f666768cea48cee4bbc05822c98e2ccb, type: 3}

@@ -34,3 +34,9 @@ Snowball on-hit:
 https://pixabay.com/sound-effects/film-special-effects-traditional-stamp-44189/
 https://pixabay.com/sound-effects/film-special-effects-loud-thud-45719/
 https://pixabay.com/sound-effects/film-special-effects-thud2-47105/
+
+Cat:
+
+tail swish: https://pixabay.com/sound-effects/search/swish%20tail/
+Attack whoosh: https://pixabay.com/da/sound-effects/film-og-specialeffekter-simple-whoosh-382724/
+Attack clink: https://pixabay.com/sound-effects/household-shot-glass-clink-toast-26861/
