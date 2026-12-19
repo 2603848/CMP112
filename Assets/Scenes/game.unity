@@ -1852,9 +1852,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
   enemies:
   - prefab: {fileID: 5326063549093831574, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-    EasyChance: 1
-    MediumChance: 1
-    HardChance: 1
+    EasyChance: 0.75
+    MediumChance: 0.75
+    HardChance: 0.75
+  - prefab: {fileID: 5326063549093831574, guid: 83d7bc3ec09a452418b089986bc62947, type: 3}
+    EasyChance: 0.25
+    MediumChance: 0.25
+    HardChance: 0.25
   SpawnPoints:
   - {fileID: 1976075542}
   NumberOfRollsPerSecondEasy: 1
@@ -3111,7 +3115,7 @@ PolygonCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: d0fb9d3e1e6e5cb428590fc0a60760f5, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -3522,6 +3526,7 @@ PrefabInstance:
     - {fileID: 8315732810547661409, guid: 13fda8ab3f126964d93f3d409d4405cb, type: 3}
     - {fileID: 6858654279204259565, guid: 13fda8ab3f126964d93f3d409d4405cb, type: 3}
     - {fileID: 4794692297563781039, guid: 13fda8ab3f126964d93f3d409d4405cb, type: 3}
+    - {fileID: 6390208978150070260, guid: 13fda8ab3f126964d93f3d409d4405cb, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
