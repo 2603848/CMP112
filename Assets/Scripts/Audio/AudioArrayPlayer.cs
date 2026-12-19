@@ -19,6 +19,8 @@ public class AudioArrayPlayer : MonoBehaviour
             // 0.35 / 0.2 = 1.75, which is floored to 1 and so the 2nd damage level in the array is chosen
             float percentForEachClip = 1 / (float)levels.Length;
             int damageLevelChosen = Mathf.FloorToInt(percentComplete / percentForEachClip) - 1;
+            if (damageLevelChosen < 0)
+                damageLevelChosen = 0;
 
             AudioClipArray damageLevelClips = levels[damageLevelChosen];
 
