@@ -34,10 +34,22 @@ public class PlayerCannon : MonoBehaviour
     public SpriteMask UpperMask;
     public float AngleToApplyUpperMaskAt = -5;
 
+    public AudioClipArray[] FiringSounds;
+    public AudioSource audioSource;
+    // maps strength -> volume
+    public AnimationCurve FiringAudioVolumeCurve;
+    float defaultVolume = 0.0f;
+
     // Start is called before the first frame update
     void Start()
     {
         armStart = SpriteObj.transform.localPosition;
+
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource)
+            defaultVolume = audioSource.volume;
     }
     void RotateToMouse()
     {
@@ -82,6 +94,10 @@ public class PlayerCannon : MonoBehaviour
         Rigidbody2D rbBullet = bullet.GetComponent<Rigidbody2D>();
         rbBullet.AddForce(force);
         rbBullet.AddTorque(-AmountCharged * MaxTorque);
+
+        float percentCharged = AmountCharged / ChargeTime;
+        float volume = FiringAudioVolumeCurve.Evaluate(percentCharged) * defaultVolume;
+        AudioArrayPlayer.PlaySoundLinearLevel(audioSource, FiringSounds, percentCharged, volume, 1.0f);
 
         AmountCharged = 0;
 
