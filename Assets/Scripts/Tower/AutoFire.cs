@@ -7,6 +7,8 @@ public class AutoFire : MonoBehaviour
     Tower tower;
 
     GameObject target;
+    Collider2D targetCollider;
+
     float timer = 0.0f;
     public float Range = 100.0f;
     // Start is called before the first frame update
@@ -38,6 +40,10 @@ public class AutoFire : MonoBehaviour
                 lowestDistObj = list[i];
             }
         }
+        if (lowestDistObj)
+        {
+            targetCollider = lowestDistObj.GetComponent<Collider2D>();
+        }
         return lowestDistObj;
     }
 
@@ -53,7 +59,7 @@ public class AutoFire : MonoBehaviour
 
         if (tower != null && timer > tower.GetCooldown() && target != null)
         {
-            tower._Fire(target);
+            tower._Fire(target, targetCollider);
             timer = 0;
         }
     }

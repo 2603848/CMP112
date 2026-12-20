@@ -42,4 +42,4 @@ public class SnowballBullet : Bullet
     {
         AudioArrayPlayer.PlaySoundLinearLevel(audioSource, OnHitSounds, 1.0f, audioSource.volume, 1.0f);
     }
-}
+    }

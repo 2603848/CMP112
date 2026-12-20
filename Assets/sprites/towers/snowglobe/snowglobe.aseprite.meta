@@ -127,7 +127,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: snowglobe
     originalName: 
-    pivot: {x: 0.46428573, y: -0.08}
+    pivot: {x: 0.46428573, y: -0.04347826}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -136,7 +136,7 @@ ScriptedImporter:
       x: 4
       y: 4
       width: 28
-      height: 25
+      height: 23
     spriteID: c81294d27e7b21c4396a4c156ae34c41
     spriteBone: []
     spriteOutline: []
@@ -166,9 +166,9 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 3
-        y: 2
+        y: 1
         width: 28
-        height: 25
+        height: 23
       spriteId: c81294d27e7b21c4396a4c156ae34c41
     linkedCells: []
     tileCells: []
@@ -178,5 +178,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 64, y: 64}
+  previousTextureSize: {x: 64, y: 32}
   canvasSize: {x: 32, y: 32}
