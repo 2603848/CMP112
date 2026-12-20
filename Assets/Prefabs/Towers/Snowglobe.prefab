@@ -80,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 110934841
   m_SortingLayer: 2
-  m_SortingOrder: 6
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5985600663954523702, guid: 6820017db703ae8488a2b174537fda69, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 1053773128039942041}
   - component: {fileID: 6118694738480347812}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: TowerSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -203,7 +203,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 110934841
   m_SortingLayer: 2
-  m_SortingOrder: 5
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8925173719884432061, guid: 8d3352dd4c089ca4daac6cedf2d03631, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -225,6 +225,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7160949066939122844}
+  - component: {fileID: 6686160157302926571}
   m_Layer: 0
   m_Name: CannonParent
   m_TagString: Untagged
@@ -248,6 +249,28 @@ Transform:
   - {fileID: 3037301941673511513}
   m_Father: {fileID: 2282070530610049210}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &6686160157302926571
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5908746222846619362}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 94da49622db53e04cb38b6fd068276f9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7702007194703094575
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,6 +318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45e6a3e9de549ba499bd976beda8639c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoFire
+  cannonAnimator: {fileID: 6686160157302926571}
   Range: 100
 --- !u!114 &2162370226615830745
 MonoBehaviour:
@@ -312,7 +336,6 @@ MonoBehaviour:
   BulletPrefab: {fileID: 1794924412554145311, guid: b87386d96957a624c9fb329d203e6367, type: 3}
   CannonParent: {fileID: 5908746222846619362}
   RotationSpeed: 60
-  BulletMass: 0.25
   spawnPoint: {fileID: 5262000660519361618}
   DesiredForce: 10
   sprite: {fileID: -2264137105774526637, guid: f666768cea48cee4bbc05822c98e2ccb, type: 3}

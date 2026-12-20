@@ -10,6 +10,8 @@ public class AutoFire : MonoBehaviour
     GameObject target;
     Collider2D targetCollider;
 
+    public Animator cannonAnimator;
+
     float timer = 0.0f;
     public float Range = 100.0f;
     // Start is called before the first frame update
@@ -61,6 +63,10 @@ public class AutoFire : MonoBehaviour
         tower.RotateToTarget(target.transform, targetCollider);
         if (tower != null && timer > tower.GetCooldown() && target != null)
         {
+            if (cannonAnimator)
+            {
+                cannonAnimator.SetTrigger("fire");
+            }
             tower._Fire(target, targetCollider);
             timer = 0;
         }

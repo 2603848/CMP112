@@ -127,16 +127,16 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: snowglobe
     originalName: 
-    pivot: {x: 0.46428573, y: -0.04347826}
+    pivot: {x: 0.46428573, y: -0.033333335}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
-      y: 4
+      x: 40
+      y: 45
       width: 28
-      height: 23
+      height: 30
     spriteID: c81294d27e7b21c4396a4c156ae34c41
     spriteBone: []
     spriteOutline: []
@@ -145,7 +145,112 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
+    uvTransform: {x: 40, y: 45}
+  - name: Frame_1
+    originalName: 
+    pivot: {x: 0.46428573, y: -0.037037037}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 96
+      width: 28
+      height: 27
+    spriteID: 30751509960be5c408ecea792e3b875b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 96}
+  - name: Frame_2
+    originalName: 
+    pivot: {x: 0.46428573, y: -0.027027026}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 51
+      width: 28
+      height: 37
+    spriteID: 9f11fbf6992c9fd42b9abd0c9cca9374
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 51}
+  - name: Frame_3
+    originalName: 
+    pivot: {x: 0.46428573, y: -0.025641028}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 28
+      height: 39
+    spriteID: 069498d224edd304f8b10016a09292d9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: Frame_4
+    originalName: 
+    pivot: {x: 0.46428573, y: -0.030303031}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 40
+      y: 4
+      width: 28
+      height: 33
+    spriteID: dd1ccd4deafd9844c8f8e12c36881a6f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 40, y: 4}
+  - name: Frame_5
+    originalName: 
+    pivot: {x: 0.46428573, y: -0.033333335}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 40
+      y: 83
+      width: 28
+      height: 30
+    spriteID: 61fcbddfe344158499c99e4dee6140c5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 40, y: 83}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -161,15 +266,60 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: snowglobe
+    - name: Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
         x: 3
         y: 1
         width: 28
-        height: 23
+        height: 30
       spriteId: c81294d27e7b21c4396a4c156ae34c41
+    - name: Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 28
+        height: 27
+      spriteId: 30751509960be5c408ecea792e3b875b
+    - name: Frame_2
+      frameIndex: 2
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 28
+        height: 37
+      spriteId: 9f11fbf6992c9fd42b9abd0c9cca9374
+    - name: Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 28
+        height: 39
+      spriteId: 069498d224edd304f8b10016a09292d9
+    - name: Frame_4
+      frameIndex: 4
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 28
+        height: 33
+      spriteId: dd1ccd4deafd9844c8f8e12c36881a6f
+    - name: Frame_5
+      frameIndex: 5
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 28
+        height: 30
+      spriteId: 61fcbddfe344158499c99e4dee6140c5
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -178,5 +328,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 64, y: 32}
-  canvasSize: {x: 32, y: 32}
+  previousTextureSize: {x: 128, y: 128}
+  canvasSize: {x: 32, y: 40}
