@@ -21,6 +21,13 @@ public class Tower : MonoBehaviour
     public string Name = "DEFAULT_NAME";
     public int cost = 10;
 
+    public enum Angle
+    { 
+        Shallower,
+        Deeper
+    }
+
+
     public float GetCooldown()
     {
         return FireCooldown;
@@ -65,18 +72,33 @@ public class Tower : MonoBehaviour
         return new Tuple<float, float>(plus, minus);
     }
     // Gets the shallowest angle from a pair of angles
-    public float GetShallowestAngle(Tuple<float,float> angles)
+    public float GetAngle(Tuple<float,float> angles, Angle angleToPick)
     {
         if (angles == null)
             return 0;
-        if (angles.Item1 < angles.Item2)
+
+        if (angleToPick == Angle.Shallower)
         {
-            return angles.Item2;
+            if (angles.Item1 < angles.Item2)
+            {
+                return angles.Item2;
+            }
+            else
+                return angles.Item1;
         }
         else
-            return angles.Item1;
+        {
+            if (angles.Item1 < angles.Item2)
+            {
+                return angles.Item1;
+            }
+            else
+                return angles.Item2;
+        }
+
     }
-    public virtual GameObject Fire(Transform target, Collider2D targetCollider) {
+    public virtual GameObject Fire(Transform target, Collider2D targetCollider, Angle angleToPick) 
+    {
         GameObject spawned = GameObject.Instantiate(BulletPrefab);
 
         if (spawnPoint != null)
@@ -95,7 +117,7 @@ public class Tower : MonoBehaviour
 
         Rigidbody2D rb = spawned.GetComponent<Rigidbody2D>();
         Tuple<float,float> pairOfPotentialAngles = GetFiringAngle(target, targetCollider, DesiredForce);
-        float angle = GetShallowestAngle(pairOfPotentialAngles);
+        float angle = GetAngle(pairOfPotentialAngles, angleToPick);
         Vector2 heading = new Vector2(Mathf.Cos(angle), -Mathf.Sin(angle));
         if (x < 0)
             heading.x = -heading.x;
@@ -103,12 +125,12 @@ public class Tower : MonoBehaviour
         rb.linearVelocity = (heading * DesiredForce);
         return spawned;
     }
-    public void _Fire(GameObject target, Collider2D collider)
+    public void _Fire(GameObject target, Collider2D collider, Angle angleToPick)
     {
-        Fire(target.transform, collider);
+        Fire(target.transform, collider, angleToPick);
     }
 
-    public void RotateToTarget(Transform target, Collider2D targetCollider)
+    public void RotateToTarget(Transform target, Collider2D targetCollider, Angle angleToPick)
     {
         if (target)
         {         
@@ -117,7 +139,7 @@ public class Tower : MonoBehaviour
             {
                 return;
             }
-            float angle = GetShallowestAngle(pairOfAngles);
+            float angle = GetAngle(pairOfAngles, angleToPick);
 
             CannonParent.transform.rotation = Quaternion.Slerp(CannonParent.transform.rotation, Quaternion.Euler(0, 0, -angle * Mathf.Rad2Deg), Time.deltaTime * RotationSpeed);
         }

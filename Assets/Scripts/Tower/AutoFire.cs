@@ -1,4 +1,4 @@
-using System;
+using System; 
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +14,10 @@ public class AutoFire : MonoBehaviour
 
     float timer = 0.0f;
     public float Range = 100.0f;
+
+    // If this is true, then the script will not automatically call Fire, but instead just the animator     
+    public bool FireFromAnimator = false;
+    public bool PickingShallowerAngle = true;
     // Start is called before the first frame update
     void Start()
     {
@@ -50,6 +54,17 @@ public class AutoFire : MonoBehaviour
         }
         return new Tuple<GameObject,Collider2D>(lowestDistObj, collider);
     }
+    // Fires, picking the shallower angle
+    // This is a seperate function as it can be called from an animation clip Event (and for some reason passing a parameter isn't appearing)
+    public void FirePickShallower()
+    {
+        tower._Fire(target, targetCollider, Tower.Angle.Shallower);
+    }
+    // Fires, picking the more upward angle
+    public void FirePickDeeperAngle()
+    {
+        tower._Fire(target, targetCollider, Tower.Angle.Deeper);
+    }
 
     // Update is called once per frame
     void Update()
@@ -60,14 +75,15 @@ public class AutoFire : MonoBehaviour
         {
             (target, targetCollider) = FindTarget();
         }
-        tower.RotateToTarget(target.transform, targetCollider);
+        tower.RotateToTarget(target.transform, targetCollider, PickingShallowerAngle == true ? Tower.Angle.Shallower : Tower.Angle.Deeper);
         if (tower != null && timer > tower.GetCooldown() && target != null)
         {
             if (cannonAnimator)
             {
                 cannonAnimator.SetTrigger("fire");
             }
-            tower._Fire(target, targetCollider);
+            if (!FireFromAnimator)
+                FirePickShallower();
             timer = 0;
         }
     }
