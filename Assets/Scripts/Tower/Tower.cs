@@ -11,6 +11,7 @@ public class Tower : MonoBehaviour
     public float FireCooldown = 0.25f;
     public GameObject BulletPrefab;
     public GameObject CannonParent;
+    public float RotationSpeed = 60.0f;
 
     public Transform spawnPoint;
 
@@ -24,7 +25,7 @@ public class Tower : MonoBehaviour
     {
         return FireCooldown;
     }
-    public Tuple<float, float> GetFiringAngle(Transform target, Collider2D targetCollider,  float bulletMass, float force)
+    public Tuple<float, float> GetFiringAngle(Transform target, Collider2D targetCollider, float force)
     {
 
         // Trajectory formula
@@ -34,7 +35,7 @@ public class Tower : MonoBehaviour
         // g = gravity
         // a = atan(v2 +- sqrt( (v4 - g(gx2 + 2(y-h)v2)) / gx) 
 
-        float v = force / bulletMass;
+        float v = force;
 
         Vector2 spawn = spawnPoint ? spawnPoint.position : this.transform.position; 
 
@@ -62,19 +63,18 @@ public class Tower : MonoBehaviour
         float minus = Mathf.Atan(((v * v) - mid) / (gravity * x));
 
         return new Tuple<float, float>(plus, minus);
-
     }
     // Gets the shallowest angle from a pair of angles
     public float GetShallowestAngle(Tuple<float,float> angles)
     {
+        if (angles == null)
+            return 0;
         if (angles.Item1 < angles.Item2)
         {
             return angles.Item2;
         }
         else
             return angles.Item1;
-
-
     }
     public virtual GameObject Fire(Transform target, Collider2D targetCollider) {
         GameObject spawned = GameObject.Instantiate(BulletPrefab);
@@ -94,14 +94,11 @@ public class Tower : MonoBehaviour
         }
 
         Rigidbody2D rb = spawned.GetComponent<Rigidbody2D>();
-        Tuple<float,float> pairOfPotentialAngles = GetFiringAngle(target, targetCollider, rb.mass, DesiredForce);
+        Tuple<float,float> pairOfPotentialAngles = GetFiringAngle(target, targetCollider, DesiredForce);
         float angle = GetShallowestAngle(pairOfPotentialAngles);
-
         Vector2 heading = new Vector2(Mathf.Cos(angle), -Mathf.Sin(angle));
         if (x < 0)
             heading.x = -heading.x;
-
-        RotateCannonArm(CannonParent, angle);
 
         rb.linearVelocity = (heading * DesiredForce);
         return spawned;
@@ -110,21 +107,29 @@ public class Tower : MonoBehaviour
     {
         Fire(target.transform, collider);
     }
-    public virtual void RotateCannonArm(GameObject Cannon, float angle)
+
+    public void RotateToTarget(Transform target, Collider2D targetCollider)
     {
-        if (Cannon)
-            Cannon.transform.rotation = Quaternion.Euler(0, 0, -angle * Mathf.Rad2Deg);
+        if (target)
+        {         
+            Tuple<float,float> pairOfAngles = GetFiringAngle(target, targetCollider, DesiredForce);
+            if (pairOfAngles == null)
+            {
+                return;
+            }
+            float angle = GetShallowestAngle(pairOfAngles);
+
+            CannonParent.transform.rotation = Quaternion.Slerp(CannonParent.transform.rotation, Quaternion.Euler(0, 0, -angle * Mathf.Rad2Deg), Time.deltaTime * RotationSpeed);
+        }
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        
     }
 
     // Update is called once per frame
     void Update()
     {
-        
     }
 }

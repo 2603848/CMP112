@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,7 +18,7 @@ public class AutoFire : MonoBehaviour
         tower = GetComponent<Tower>();
     }
 
-    GameObject FindTarget()
+    Tuple<GameObject, Collider2D> FindTarget()
     {
         GameObject[] list;
         if (tag == "TeamEnemy")
@@ -40,11 +41,12 @@ public class AutoFire : MonoBehaviour
                 lowestDistObj = list[i];
             }
         }
+        Collider2D collider = null; 
         if (lowestDistObj)
         {
-            targetCollider = lowestDistObj.GetComponent<Collider2D>();
+            collider = lowestDistObj.GetComponent<Collider2D>();
         }
-        return lowestDistObj;
+        return new Tuple<GameObject,Collider2D>(lowestDistObj, collider);
     }
 
     // Update is called once per frame
@@ -54,9 +56,9 @@ public class AutoFire : MonoBehaviour
 
         if (target == null)
         {
-            target = FindTarget();
+            (target, targetCollider) = FindTarget();
         }
-
+        tower.RotateToTarget(target.transform, targetCollider);
         if (tower != null && timer > tower.GetCooldown() && target != null)
         {
             tower._Fire(target, targetCollider);
