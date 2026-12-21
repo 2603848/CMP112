@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8883384401069010450}
   - component: {fileID: 1264265681428275785}
   - component: {fileID: 6968227930701425176}
+  - component: {fileID: 4186083543379314261}
   m_Layer: 10
   m_Name: SnowglobeBullet
   m_TagString: TeamPlayer
@@ -231,6 +232,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4186083543379314261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794924412554145311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3ef646d7ee62444588333c2eb7dfafe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NumHitsDamageElement
+  NumHits: 2
 --- !u!1 &8518808936385702579
 GameObject:
   m_ObjectHideFlags: 0
