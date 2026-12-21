@@ -581,6 +581,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   colour: {r: 0.9, g: 0.8, b: 0.3, a: 0.6}
+--- !u!1 &315358896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 315358897}
+  - component: {fileID: 315358898}
+  m_Layer: 0
+  m_Name: BoundsChecker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &315358897
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315358896}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 347839766}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &315358898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 315358896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f037fa65e5af52941985b2fc56590053, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  TimeToRunBoundsCheck: 5
+  bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 100, y: 100, z: 0}
 --- !u!1 &347839764
 GameObject:
   m_ObjectHideFlags: 0
@@ -625,12 +673,13 @@ Transform:
   m_GameObject: {fileID: 347839764}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.41402, y: -0.31585, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1082225349}
   - {fileID: 56544153}
+  - {fileID: 315358897}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &360236369
@@ -1927,6 +1976,7 @@ MonoBehaviour:
   NumberOfRollsPerSecondHard: 1
   GrowthPerSecond: 0.01
   waveLengthSeconds: 60
+  RandTimeBetweenEnemies: 0.2
 --- !u!4 &1093319703 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5480730747364023696, guid: 889ad6b526507914abfb1c08e75ba0a2, type: 3}
