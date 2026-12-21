@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 5081255707647220232}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0029699774, y: 0.55481005, z: 0}
+  m_LocalPosition: {x: -0.095, y: 1.229, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -57,7 +57,7 @@ Transform:
   m_GameObject: {fileID: 5617793787726381402}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoFire
   cannonAnimator: {fileID: 0}
   Range: 100
-  FireFromAnimator: 0
+  FireFromAnimator: 1
   PickingShallowerAngle: 1
 --- !u!114 &2162370226615830745
 MonoBehaviour:
@@ -192,7 +192,7 @@ MonoBehaviour:
   CannonParent: {fileID: 0}
   RotationSpeed: 60
   spawnPoint: {fileID: 5262000660519361618}
-  DesiredForce: 50
+  DesiredForce: 30
   sprite: {fileID: -2264137105774526637, guid: f666768cea48cee4bbc05822c98e2ccb, type: 3}
   Name: Canoneer
   cost: 15

@@ -342,6 +342,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5326063549093831574, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5326063549093831574, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 6460154211228220039, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7483615435358238182, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
       propertyPath: m_Enabled
       value: 0
