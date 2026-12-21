@@ -48,7 +48,10 @@ public class GameController : MonoBehaviour
             SetState(value);
         }
     }
-
+    public static int GetWaveNumber()
+    {
+        return instance.currentWave;
+    }
     public static void SetTimescale(float timescale)
     {
         DOTween.defaultTimeScaleIndependent = true;

@@ -2,8 +2,31 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Pool;
+using UnityEngine.Rendering;
+using static WaveSpawner;
+
+[Serializable]
+public class Wave
+{
+    [SerializeField]
+    public WaveEnemy[] enemies;
+
+    public float NumberOfRollsPerSecondEasy = 1;
+    public float NumberOfRollsPerSecondMedium = 1;
+    public float NumberOfRollsPerSecondHard = 1;
+
+    // Wave growth / s, more enemies come every second
+    public float GrowthPerSecond = 0.01f;
+
+    public Difficulty difficulty = Difficulty.Medium;
+
+    public int waveLengthSeconds = 30;
+
+    public float RandTimeBetweenEnemies = 0.2f;
+
+}
+
 
 [Serializable]
 public class WaveEnemy
@@ -44,43 +67,29 @@ public class WaveSpawner : MonoBehaviour
         Hard
     }
 
-    public WaveEnemy[] enemies;
     public Transform[] SpawnPoints;
 
-
-    public float NumberOfRollsPerSecondEasy = 1;
-    public float NumberOfRollsPerSecondMedium = 1;
-    public float NumberOfRollsPerSecondHard = 1;
-
-    // Wave growth / s, more enemies come every second
-    public float GrowthPerSecond = 0.01f;
-
-    Difficulty difficulty = Difficulty.Medium;  
-
-    public int waveLengthSeconds = 30;
-
-    public float RandTimeBetweenEnemies = 0.2f;
 
     // This is here so that the RNG can stay consitent on a single seed, rather than using Unity's Random
     System.Random rng;
 
-
+    public Wave[] waves;
 
     bool WaveSpawning = false;
     float timer = 0;
     bool ShouldSpawn = false;
 
 
-    float GetNumberOfRollsPerSecond(Difficulty _difficulty)
+    float GetNumberOfRollsPerSecond(Wave wave, Difficulty _difficulty)
     {
         switch (_difficulty)
         {
             case Difficulty.Easy:
-                return NumberOfRollsPerSecondEasy;
+                return wave.NumberOfRollsPerSecondEasy;
             case Difficulty.Medium:
-                return NumberOfRollsPerSecondMedium;
+                return wave.NumberOfRollsPerSecondMedium;
             case Difficulty.Hard:
-                return NumberOfRollsPerSecondHard;
+                return wave.NumberOfRollsPerSecondHard;
             default:
                 return 0;
         }
@@ -114,13 +123,13 @@ public class WaveSpawner : MonoBehaviour
 
 
 
-    WaveEnemy GetRandomEnemy()
+    WaveEnemy GetRandomEnemy(Wave wave)
     {
         // Get total amount so that the random chance for each enemy can be normalised
         float total = 0;
-        for (int i = 0; i < enemies.Length; i++)
+        for (int i = 0; i < wave.enemies.Length; i++)
         {
-            total += enemies[i].GetChanceForDifficultyLevel(difficulty);
+            total += wave.enemies[i].GetChanceForDifficultyLevel(wave.difficulty);
         }
 
         if (total <= 0)
@@ -131,17 +140,17 @@ public class WaveSpawner : MonoBehaviour
 
         // weighted random
         // based on AndyGainey's solution @ https://discussions.unity.com/t/random-numbers-with-a-weighted-chance/646590
-        for (int i = 0; i < enemies.Length; i++)
+        for (int i = 0; i < wave.enemies.Length; i++)
         {
             // get random between 0..total
             double sampled = (rng.NextDouble() * total);
 
-            if (sampled <= enemies[i].GetChanceForDifficultyLevel(difficulty))
+            if (sampled <= wave.enemies[i].GetChanceForDifficultyLevel(wave.difficulty))
             {
-                return enemies[i];
+                return wave.enemies[i];
             }
 
-            total -= enemies[i].GetChanceForDifficultyLevel(difficulty);
+            total -= wave.enemies[i].GetChanceForDifficultyLevel(wave.difficulty);
         }
         Debug.Log("GetRandomEnemy(): weighted random total is <= 0");
         return null;
@@ -161,7 +170,7 @@ public class WaveSpawner : MonoBehaviour
 
     void SpawnEnemy()
     {
-        WaveEnemy enemy = GetRandomEnemy();
+        WaveEnemy enemy = GetRandomEnemy(waves[GameController.GetWaveNumber()]);
         GameObject spawned = GameObject.Instantiate(enemy.prefab);
 
         Transform selectedSpawn = GetRandomSpawnpoint();
@@ -175,9 +184,11 @@ public class WaveSpawner : MonoBehaviour
     {
         if (WaveSpawning)
         {
+            Wave wave = waves[GameController.GetWaveNumber()];
+
             timer += Time.fixedDeltaTime;
 
-            if (timer >= waveLengthSeconds)
+            if (timer >= wave.waveLengthSeconds)
             {
                 WaveSpawning = false;
                 GameController.EndWave();
@@ -185,8 +196,8 @@ public class WaveSpawner : MonoBehaviour
             if (ShouldSpawn)
             {
                 // get random value in range of -RandTimeBetweenEnemies..RandTimeBetweenEnemies
-                float randomTime = ((float)rng.NextDouble() * RandTimeBetweenEnemies * 2) - RandTimeBetweenEnemies;
-                float nextSpawnTime = GetNextSpawn(GetNumberOfRollsPerSecond(difficulty), GrowthPerSecond, timer) + randomTime;
+                float randomTime = ((float)rng.NextDouble() * wave.RandTimeBetweenEnemies * 2) - wave.RandTimeBetweenEnemies;
+                float nextSpawnTime = GetNextSpawn(GetNumberOfRollsPerSecond(wave, wave.difficulty), wave.GrowthPerSecond, timer) + randomTime;
                 // Make there be a minimum spawn time of 0.001 so that there isn't any problems with calling Invoke on a negative/zero value (not sure what happens there but it feels like UB)
                 nextSpawnTime = Mathf.Max(nextSpawnTime, 0.001f);
 
@@ -195,7 +206,7 @@ public class WaveSpawner : MonoBehaviour
 
                 ShouldSpawn = false;
             }
-            HUD.UpdateWaveProgress(timer / waveLengthSeconds);
+            HUD.UpdateWaveProgress(timer / wave.waveLengthSeconds);
         }
         else
         {
