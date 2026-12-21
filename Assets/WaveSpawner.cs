@@ -59,6 +59,8 @@ public class WaveSpawner : MonoBehaviour
 
     public int waveLengthSeconds = 60;
 
+    public float RandTimeBetweenEnemies = 0.2f;
+
     // This is here so that the RNG can stay consitent on a single seed, rather than using Unity's Random
     System.Random rng;
 
@@ -181,7 +183,11 @@ public class WaveSpawner : MonoBehaviour
             }
             if (ShouldSpawn)
             {
-                float nextSpawnTime = GetNextSpawn(GetNumberOfRollsPerSecond(difficulty), GrowthPerSecond, timer);
+                // get random value in range of -RandTimeBetweenEnemies..RandTimeBetweenEnemies
+                float randomTime = ((float)rng.NextDouble() * RandTimeBetweenEnemies * 2) - RandTimeBetweenEnemies;
+                float nextSpawnTime = GetNextSpawn(GetNumberOfRollsPerSecond(difficulty), GrowthPerSecond, timer) + randomTime;
+                // Make there be a minimum spawn time of 0.001 so that there isn't any problems with calling Invoke on a negative/zero value (not sure what happens there but it feels like UB)
+                nextSpawnTime = Mathf.Max(nextSpawnTime, 0.001f);
 
                 Invoke(nameof(SpawnEnemy), nextSpawnTime);
                 Invoke(nameof(AllowSpawn), nextSpawnTime);
