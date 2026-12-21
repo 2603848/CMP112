@@ -109,7 +109,7 @@ GameObject:
   - component: {fileID: 2547597421907071861}
   - component: {fileID: 1315711864398154875}
   - component: {fileID: 3748250658711726227}
-  m_Layer: 8
+  m_Layer: 10
   m_Name: Square
   m_TagString: TeamPlayer
   m_Icon: {fileID: 0}
@@ -1135,6 +1135,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   AvailableTowers:
   - {fileID: 7702007194703094575, guid: 011bb635282816e49835e6df5bf9b96d, type: 3}
+  - {fileID: 7702007194703094575, guid: 8a5e15a14e5c7b04e827c1646f9c13c5, type: 3}
+  - {fileID: 7702007194703094575, guid: fd6479780606dd64cac5af7bf3ee4134, type: 3}
 --- !u!61 &950450885799165663
 BoxCollider2D:
   m_ObjectHideFlags: 0
