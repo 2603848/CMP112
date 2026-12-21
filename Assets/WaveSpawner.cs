@@ -57,7 +57,7 @@ public class WaveSpawner : MonoBehaviour
 
     Difficulty difficulty = Difficulty.Medium;  
 
-    public int waveLengthSeconds = 60;
+    public int waveLengthSeconds = 30;
 
     public float RandTimeBetweenEnemies = 0.2f;
 
@@ -104,6 +104,7 @@ public class WaveSpawner : MonoBehaviour
     {
         WaveSpawning = true;
         ShouldSpawn = true;
+        timer = 0;
     }
 
     float GetNextSpawn(float rollsPerSec, float growthPerSec, float time)
