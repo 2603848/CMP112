@@ -132,7 +132,7 @@ public class Tower : MonoBehaviour
 
     public void RotateToTarget(Transform target, Collider2D targetCollider, Angle angleToPick)
     {
-        if (target)
+        if (target && CannonParent)
         {         
             Tuple<float,float> pairOfAngles = GetFiringAngle(target, targetCollider, DesiredForce);
             if (pairOfAngles == null)
@@ -140,7 +140,7 @@ public class Tower : MonoBehaviour
                 return;
             }
             float angle = GetAngle(pairOfAngles, angleToPick);
-
+            
             CannonParent.transform.rotation = Quaternion.Slerp(CannonParent.transform.rotation, Quaternion.Euler(0, 0, -angle * Mathf.Rad2Deg), Time.deltaTime * RotationSpeed);
         }
     }
