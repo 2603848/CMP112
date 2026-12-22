@@ -174,7 +174,7 @@ MonoBehaviour:
   cannonAnimator: {fileID: 314829124128255121}
   Range: 100
   FireFromAnimator: 1
-  PickingShallowerAngle: 1
+  PickingShallowerAngle: 0
 --- !u!114 &2162370226615830745
 MonoBehaviour:
   m_ObjectHideFlags: 0
