@@ -28,7 +28,6 @@ public class ShopUI : MonoBehaviour
     void OpenShopUI(Slot s)
     {
         StartCoroutine(ShowUI(s.GetTower(), s));
-        ShopUIOpen = true;
     }
 
     // Callback for PanelRenderer; this is here as we can't(? I think?) get the VisualElement root otherwise
@@ -120,6 +119,8 @@ public class ShopUI : MonoBehaviour
         HideUIElements();
         if (currentTower == null)
         {
+            ShopUIOpen = true;
+
             // callback OnGuiReload is the only way to get into the VisualElement tree, so that's where the actual building of the UI happens
             rendering = clickedOn;
             Panel.visualTreeAsset = BuyingNewTowerAsset;
