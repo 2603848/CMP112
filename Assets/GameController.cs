@@ -78,7 +78,7 @@ public class GameController : MonoBehaviour
     }
     public static void GoToWinScreen()
     {
-        SceneManager.LoadScene(instance.WinScreen.name, LoadSceneMode.Single);
+        BackgroundFader.TransitionInOut(instance.WinScreen,0.5f);
     }
     public static void Lose()
     {
@@ -86,7 +86,7 @@ public class GameController : MonoBehaviour
     }
     void GoToLossScreen()
     {
-        SceneManager.LoadScene(instance.LossScreen.name, LoadSceneMode.Single);
+        BackgroundFader.TransitionInOut(instance.LossScreen, 0.5f);
     }
 
     static void SetState(State _state)
