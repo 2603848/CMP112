@@ -41,7 +41,7 @@ public class Player : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        AddMoney(100);
+        Money = 0;
 
         slots = new List<Slot>();
         for (int i = 0; i < slotParent.transform.childCount; i++)

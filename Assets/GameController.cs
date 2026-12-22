@@ -81,6 +81,7 @@ public class GameController : MonoBehaviour
         DOTween.KillAll();
         Time.timeScale = 1.0f;
         instance.Timescale = 1.0f;
+
         BackgroundFader.TransitionInOut(instance.WinScreen,0.5f);
     }
     public static void Lose()
@@ -92,6 +93,7 @@ public class GameController : MonoBehaviour
         DOTween.KillAll();
         Time.timeScale = 1.0f;
         instance.Timescale = 1.0f;
+
         BackgroundFader.TransitionInOut(instance.LossScreen, 0.5f);
     }
 
@@ -148,11 +150,6 @@ public class GameController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (instance != null)
-        {
-            Debug.LogError("Multiple game controllers in one instance!");
-        }
-        
         instance = this;
         instance.waveSpawner.GenerateWave(12345);
 
