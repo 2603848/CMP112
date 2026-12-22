@@ -86,7 +86,7 @@ public class ShopUI : MonoBehaviour
                 string name = tower.Name;
                 int cost = tower.cost;
 
-                imElement.dataSource = spr;
+                imElement.sprite = spr;
                 nameElement.text = name;
                 costElement.text = cost.ToString();
 

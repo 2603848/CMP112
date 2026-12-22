@@ -162,9 +162,9 @@ MonoBehaviour:
   RotationSpeed: 60
   spawnPoint: {fileID: 0}
   DesiredForce: 10
-  sprite: {fileID: -2264137105774526637, guid: f666768cea48cee4bbc05822c98e2ccb, type: 3}
-  Name: Canoneer
-  cost: 15
+  sprite: {fileID: 1593184730336217397, guid: bb7c61bc7055099438a4509d5e7a2a8c, type: 3}
+  Name: Trebuchet
+  cost: 50
 --- !u!95 &5780776400958227286
 Animator:
   serializedVersion: 7

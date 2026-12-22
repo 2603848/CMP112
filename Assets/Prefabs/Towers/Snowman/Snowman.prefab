@@ -193,9 +193,9 @@ MonoBehaviour:
   RotationSpeed: 60
   spawnPoint: {fileID: 5262000660519361618}
   DesiredForce: 10
-  sprite: {fileID: -2264137105774526637, guid: f666768cea48cee4bbc05822c98e2ccb, type: 3}
-  Name: Canoneer
-  cost: 15
+  sprite: {fileID: -6543393951714099525, guid: 86cb46d8160c15b47ba326f7ee4ca520, type: 3}
+  Name: Snowman
+  cost: 45
 --- !u!95 &314829124128255121
 Animator:
   serializedVersion: 7
