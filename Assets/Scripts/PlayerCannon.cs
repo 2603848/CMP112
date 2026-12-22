@@ -26,9 +26,13 @@ public class PlayerCannon : MonoBehaviour
     public float MaxForce = 10.0f;
     public float MaxTorque = 5.0f;
 
+    // Damage added at maximum charge, going from 0 -> DamageScaleWHenCharging at maximum, following the chargeCurve
+    public float DamageScaleWhenCharging = 100;
+
     public float MinAngle = -60;
     public float MaxAngle = 60;
     public float MaxDegreesPerSec = 90;
+
 
     // To mask the upper section of the roof only if the cannon is pointing downwards
     public SpriteMask UpperMask;
@@ -82,6 +86,7 @@ public class PlayerCannon : MonoBehaviour
     void Shoot()
     {
         SetSliderPosition(armStart);
+        float percentCharged = chargeCurve.Evaluate(AmountCharged / ChargeTime);
 
         GameObject bullet = Instantiate<GameObject>(BulletPrefab);
         bullet.transform.position = BulletSpawnPoint.position;
@@ -95,7 +100,10 @@ public class PlayerCannon : MonoBehaviour
         rbBullet.AddForce(force);
         rbBullet.AddTorque(-AmountCharged * MaxTorque);
 
-        float percentCharged = AmountCharged / ChargeTime;
+        // Add the extra damage from DamageScaleWhenCharging
+        DamageOnHit damageComponent = bullet.GetComponent<DamageOnHit>();
+        damageComponent.damage += percentCharged * DamageScaleWhenCharging;
+
         float volume = FiringAudioVolumeCurve.Evaluate(percentCharged) * defaultVolume;
         AudioArrayPlayer.PlaySoundLinearLevel(audioSource, FiringSounds, percentCharged, volume, 1.0f);
 
