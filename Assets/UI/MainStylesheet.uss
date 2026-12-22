@@ -41,3 +41,14 @@ VisualElement {
     border-top-color: rgba(45, 45, 45, 0.502);
     border-bottom-color: rgba(45, 45, 45, 0.502);
 }
+
+VisualElement > #VisualElement > #waveprogress > #unity-progress-bar > .unity-progress-bar__background > .unity-progress-bar__progress {
+    -unity-background-image-tint-color: rgb(250, 2, 2);
+    display: flex;
+    background-color: rgb(203, 219, 252);
+}
+
+VisualElement > #VisualElement > #waveprogress > #unity-progress-bar > .unity-progress-bar__background {
+    display: flex;
+    background-color: rgb(52, 80, 138);
+}

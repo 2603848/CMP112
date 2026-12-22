@@ -1,13 +1,14 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/MainStylesheet.uss?fileID=7433441132597879392&amp;guid=9df6d265ff567d545a923f66c076ee83&amp;type=3#MainStylesheet"/>
     <ui:VisualElement style="flex-grow: 1;">
-        <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: row;">
-            <ui:Label text="30" name="money" data-source-type="HUDData, Assembly-CSharp" data-source-path="money" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; font-size: 64px; -unity-font-style: bold;">
+        <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: row; color: rgb(0, 0, 0); background-color: rgba(208, 208, 208, 0.169); width: 90%; margin-left: 5%;">
+            <ui:Label text="30" name="money" data-source-type="HUDData, Assembly-CSharp" data-source-path="money" style="margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10%; font-size: 64px; -unity-font-style: bold; background-image: none; color: rgb(203, 219, 252);">
                 <Bindings>
                     <ui:DataBinding property="text" data-source-path="money" data-source-type="HUDData, Assembly-CSharp" binding-mode="ToTarget"/>
                 </Bindings>
             </ui:Label>
             <ui:Image source="project://database/Assets/sprites/UI/Elements/money.aseprite?fileID=-8328923581568760697&amp;guid=f666768cea48cee4bbc05822c98e2ccb&amp;type=3#money" style="height: 106px; width: 100px;"/>
-            <ui:ProgressBar value="22" title="" name="waveprogress" style="flex-grow: 1; justify-content: space-around;">
+            <ui:ProgressBar value="22" title="" name="waveprogress" style="flex-grow: 1; justify-content: space-around; -unity-material: url(&quot;&quot;); border-left-color: rgb(255, 0, 0); border-right-color: rgb(255, 0, 0); border-top-color: rgb(255, 0, 0); border-bottom-color: rgb(255, 0, 0); margin-right: 10%; margin-left: 10%; margin-top: 0;">
                 <Bindings>
                     <ui:DataBinding property="value" data-source-path="waveProgress" data-source-type="HUDData, Assembly-CSharp" binding-mode="ToTarget"/>
                 </Bindings>
