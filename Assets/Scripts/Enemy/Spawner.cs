@@ -44,6 +44,7 @@ public class Spawner : MonoBehaviour
     public void ToggleSpawning(bool shouldSpawn)
     {
         spawning = shouldSpawn;
+        CanSpawn = true;
 
         if (shouldSpawn == false)
         {
