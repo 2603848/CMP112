@@ -30,6 +30,8 @@ public class GameController : MonoBehaviour
     int currentWave = 0;
 
     public SceneAsset LossScreen;
+    public SceneAsset WinScreen;
+
 
     State state;
 
@@ -67,7 +69,16 @@ public class GameController : MonoBehaviour
 
     public static void EndWave()
     {
+        instance.currentWave++;
+        if (instance.currentWave >= instance.waveSpawner.GetNumWaves())
+        {
+            GoToWinScreen();
+        }
         SetState(State.Setup);
+    }
+    public static void GoToWinScreen()
+    {
+        SceneManager.LoadScene(instance.WinScreen.name, LoadSceneMode.Single);
     }
     public static void Lose()
     {

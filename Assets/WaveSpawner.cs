@@ -79,6 +79,10 @@ public class WaveSpawner : MonoBehaviour
     float timer = 0;
     bool ShouldSpawn = false;
 
+    public int GetNumWaves()
+    {
+        return waves.Length;
+    }
 
     float GetNumberOfRollsPerSecond(Wave wave, Difficulty _difficulty)
     {
