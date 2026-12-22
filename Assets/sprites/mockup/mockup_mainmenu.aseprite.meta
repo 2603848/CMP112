@@ -146,6 +146,27 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: Frame_1
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 282
+      width: 480
+      height: 270
+    spriteID: 58a93915e709089428ebb6f129867dcf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 282}
   spriteSheetImportData: []
   tileSetImportData: []
   asepriteLayers:
@@ -161,7 +182,7 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: mockup_mainmenu
+    - name: Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
@@ -170,6 +191,15 @@ ScriptedImporter:
         width: 480
         height: 270
       spriteId: 4562f12c265c9824b93a9da2c2100ecd
+    - name: Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 480
+        height: 270
+      spriteId: 58a93915e709089428ebb6f129867dcf
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -178,5 +208,5 @@ ScriptedImporter:
   platformSettings: []
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 512, y: 512}
+  previousTextureSize: {x: 512, y: 1024}
   canvasSize: {x: 480, y: 270}
