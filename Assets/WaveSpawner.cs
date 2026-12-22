@@ -171,14 +171,20 @@ public class WaveSpawner : MonoBehaviour
         int spawn = rng.Next(0, SpawnPoints.Length);
         return SpawnPoints[spawn];
     }
-
+    bool CanSpawnFromWave()
+    {
+        return GameController.GetWaveNumber() < waves.Length;
+    }
     void SpawnEnemy()
     {
-        WaveEnemy enemy = GetRandomEnemy(waves[GameController.GetWaveNumber()]);
-        GameObject spawned = GameObject.Instantiate(enemy.prefab);
+        if (CanSpawnFromWave())
+        { 
+            WaveEnemy enemy = GetRandomEnemy(waves[GameController.GetWaveNumber()]);
+            GameObject spawned = GameObject.Instantiate(enemy.prefab);
 
-        Transform selectedSpawn = GetRandomSpawnpoint();
-        spawned.transform.position = selectedSpawn.transform.position;
+            Transform selectedSpawn = GetRandomSpawnpoint();
+            spawned.transform.position = selectedSpawn.transform.position;
+        }
     }
     void AllowSpawn()
     {
@@ -186,7 +192,7 @@ public class WaveSpawner : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if (WaveSpawning)
+        if (WaveSpawning && CanSpawnFromWave())
         {
             Wave wave = waves[GameController.GetWaveNumber()];
 
