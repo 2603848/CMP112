@@ -19,7 +19,6 @@ public class Wave
     // Wave growth / s, more enemies come every second
     public float GrowthPerSecond = 0.01f;
 
-    public Difficulty difficulty = Difficulty.Medium;
 
     public int waveLengthSeconds = 30;
 
@@ -79,6 +78,9 @@ public class WaveSpawner : MonoBehaviour
     float timer = 0;
     bool ShouldSpawn = false;
 
+    public Difficulty difficulty = Difficulty.Medium;
+
+
     public int GetNumWaves()
     {
         return waves.Length;
@@ -133,7 +135,7 @@ public class WaveSpawner : MonoBehaviour
         float total = 0;
         for (int i = 0; i < wave.enemies.Length; i++)
         {
-            total += wave.enemies[i].GetChanceForDifficultyLevel(wave.difficulty);
+            total += wave.enemies[i].GetChanceForDifficultyLevel(difficulty);
         }
 
         if (total <= 0)
@@ -149,12 +151,12 @@ public class WaveSpawner : MonoBehaviour
             // get random between 0..total
             double sampled = (rng.NextDouble() * total);
 
-            if (sampled <= wave.enemies[i].GetChanceForDifficultyLevel(wave.difficulty))
+            if (sampled <= wave.enemies[i].GetChanceForDifficultyLevel(difficulty))
             {
                 return wave.enemies[i];
             }
 
-            total -= wave.enemies[i].GetChanceForDifficultyLevel(wave.difficulty);
+            total -= wave.enemies[i].GetChanceForDifficultyLevel(difficulty);
         }
         Debug.Log("GetRandomEnemy(): weighted random total is <= 0");
         return null;
@@ -207,7 +209,7 @@ public class WaveSpawner : MonoBehaviour
             {
                 // get random value in range of -RandTimeBetweenEnemies..RandTimeBetweenEnemies
                 float randomTime = ((float)rng.NextDouble() * wave.RandTimeBetweenEnemies * 2) - wave.RandTimeBetweenEnemies;
-                float nextSpawnTime = GetNextSpawn(GetNumberOfRollsPerSecond(wave, wave.difficulty), wave.GrowthPerSecond, timer) + randomTime;
+                float nextSpawnTime = GetNextSpawn(GetNumberOfRollsPerSecond(wave, difficulty), wave.GrowthPerSecond, timer) + randomTime;
                 // Make there be a minimum spawn time of 0.001 so that there isn't any problems with calling Invoke on a negative/zero value (not sure what happens there but it feels like UB)
                 nextSpawnTime = Mathf.Max(nextSpawnTime, 0.001f);
 
