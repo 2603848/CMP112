@@ -124,7 +124,7 @@ public class WaveSpawner : MonoBehaviour
 
     float GetNextSpawn(float rollsPerSec, float growthPerSec, float time)
     {
-        return rollsPerSec - growthPerSec * time;
+        return (1/rollsPerSec) - growthPerSec * time;
     }
 
 
