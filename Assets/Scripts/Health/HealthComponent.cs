@@ -99,6 +99,8 @@ public class HealthComponent : MonoBehaviour, IHasHealth
                 collider.radius = thisCollider.radius;
                 collider.offset = thisCollider.offset;
 
+                sprite.gameObject.layer = 0;
+                sprite.gameObject.tag = "Untagged";
             }
             GameObject.Destroy(this.gameObject);
             return;
