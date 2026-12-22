@@ -133,13 +133,17 @@ public class PlayerCannon : MonoBehaviour
     {
         RotateToMouse();
         ApplyMaskIfRotatedDownwards();
-        if (Input.GetMouseButton(0))
-        {
-            ChargeShot();
-        }
-        if (Input.GetMouseButtonUp(0))
-        {
-            Shoot();
+        // if we are in a current wave 
+        if (GameController.GameState == GameController.State.Wave)
+        { 
+            if (Input.GetMouseButton(0))
+            {
+                ChargeShot();
+            }
+            if (Input.GetMouseButtonUp(0))
+            {
+                Shoot();
+            }
         }
     }
 }
