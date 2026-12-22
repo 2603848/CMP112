@@ -105,6 +105,14 @@ public class GameController : MonoBehaviour
             instance.SetupPhaseUI.gameObject.SetActive(true);
             instance.starSpawner.ToggleSpawning(false);
 
+            // Clear all enemy objects by doing their total health in damage
+            foreach (GameObject g in GameObject.FindGameObjectsWithTag("TeamEnemy"))
+            {
+                IHasHealth healthComponent = g.GetComponent<IHasHealth>();
+                if (healthComponent != null)
+                    healthComponent.Damage(healthComponent.GetHealth());
+            }
+
             SetTimescale(0);
         }
         if (GameState == State.Wave)
