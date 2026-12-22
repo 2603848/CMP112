@@ -5,6 +5,8 @@ public class NumHitsDamageElement : MonoBehaviour, IHasHealth
     // Number of hits to destroy this object
     public int NumHits = 3;
 
+    public _OnDeath OnDeath { get; set; }
+
     void IHasHealth.Damage(float dmg)
     {
         NumHits--;

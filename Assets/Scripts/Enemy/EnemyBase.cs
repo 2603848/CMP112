@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
+using System.Collections.Immutable;
 public class EnemyBase : MonoBehaviour
 {
     public float ConstantForce = 10.0f;
@@ -21,6 +22,8 @@ public class EnemyBase : MonoBehaviour
     public Color[] ToColours;
 
     Material material;
+
+    public int MoneyForKill = 1;
 
     // Start is called before the first frame update
     void Start()
@@ -40,6 +43,9 @@ public class EnemyBase : MonoBehaviour
         spriteRenderer.material.SetColorArray("_FromColours", FromColours);
         spriteRenderer.material.SetColorArray("_ToColours", ToColours);
         spriteRenderer.material.SetInt("_NumColours", FromColours.Length);
+
+        // Event called when the bauble dies, to give the player some bonus money
+        GetComponent<IHasHealth>().OnDeath += () => { Player.AddMoney(MoneyForKill); };
 
     }
     // Function is called when a parameter is changed in the inspector, for updating the material so it is previewable in the inspector

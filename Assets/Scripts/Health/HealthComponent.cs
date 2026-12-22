@@ -37,6 +37,7 @@ public class HealthComponent : MonoBehaviour, IHasHealth
 
     public HealthBar healthBar;
 
+    public _OnDeath OnDeath { get; set; }
 
     void SetAnimatorHP()
     {
@@ -103,6 +104,8 @@ public class HealthComponent : MonoBehaviour, IHasHealth
                 sprite.gameObject.tag = "Untagged";
             }
             GameObject.Destroy(this.gameObject);
+            if (OnDeath != null)
+                OnDeath();
             return;
         }
         else
