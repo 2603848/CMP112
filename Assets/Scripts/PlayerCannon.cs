@@ -33,6 +33,8 @@ public class PlayerCannon : MonoBehaviour
     public float MaxAngle = 60;
     public float MaxDegreesPerSec = 90;
 
+    public float fireCooldown = 0.25f;
+    bool CanFire = true;
 
     // To mask the upper section of the roof only if the cannon is pointing downwards
     public SpriteMask UpperMask;
@@ -109,8 +111,14 @@ public class PlayerCannon : MonoBehaviour
 
         AmountCharged = 0;
 
-    }
 
+        CanFire = false;
+        Invoke(nameof(SetCanFire), fireCooldown);
+    }
+    void SetCanFire()
+    {
+        CanFire = true;
+    }
     // Applies the upper (roof) mask if the angle is < (delta)
     // This is necessary as otherwise it is rendering above the roof and looks wrong
     void ApplyMaskIfRotatedDownwards()
@@ -136,11 +144,11 @@ public class PlayerCannon : MonoBehaviour
         // if we are in a current wave 
         if (GameController.GameState == GameController.State.Wave)
         { 
-            if (Input.GetMouseButton(0))
+            if (Input.GetMouseButton(0) && CanFire)
             {
                 ChargeShot();
             }
-            if (Input.GetMouseButtonUp(0))
+            if (Input.GetMouseButtonUp(0) && AmountCharged > 0.0001f)
             {
                 Shoot();
             }
