@@ -75,7 +75,8 @@ public class AutoFire : MonoBehaviour
         {
             (target, targetCollider) = FindTarget();
         }
-        tower.RotateToTarget(target.transform, targetCollider, PickingShallowerAngle == true ? Tower.Angle.Shallower : Tower.Angle.Deeper);
+        if (target)
+            tower.RotateToTarget(target.transform, targetCollider, PickingShallowerAngle == true ? Tower.Angle.Shallower : Tower.Angle.Deeper);
         if (tower != null && timer > tower.GetCooldown() && target != null)
         {
             if (cannonAnimator)
