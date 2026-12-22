@@ -25,7 +25,8 @@ public class EndSceneUI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        panel.RegisterUIReloadCallback(OnUIReload);
+        Time.timeScale = 1.0f;
+        panel.RegisterUIReloadCallback(OnUIReload); 
     }
 
     // Update is called once per frame
