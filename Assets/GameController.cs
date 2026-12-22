@@ -78,6 +78,9 @@ public class GameController : MonoBehaviour
     }
     public static void GoToWinScreen()
     {
+        DOTween.KillAll();
+        Time.timeScale = 1.0f;
+        instance.Timescale = 1.0f;
         BackgroundFader.TransitionInOut(instance.WinScreen,0.5f);
     }
     public static void Lose()
@@ -86,6 +89,9 @@ public class GameController : MonoBehaviour
     }
     void GoToLossScreen()
     {
+        DOTween.KillAll();
+        Time.timeScale = 1.0f;
+        instance.Timescale = 1.0f;
         BackgroundFader.TransitionInOut(instance.LossScreen, 0.5f);
     }
 
