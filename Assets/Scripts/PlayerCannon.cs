@@ -46,6 +46,8 @@ public class PlayerCannon : MonoBehaviour
     public AnimationCurve FiringAudioVolumeCurve;
     float defaultVolume = 0.0f;
 
+    public Animator animator;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -109,8 +111,9 @@ public class PlayerCannon : MonoBehaviour
         float volume = FiringAudioVolumeCurve.Evaluate(percentCharged) * defaultVolume;
         AudioArrayPlayer.PlaySoundLinearLevel(audioSource, FiringSounds, percentCharged, volume, 1.0f);
 
-        AmountCharged = 0;
+        animator.SetTrigger("fire");
 
+        AmountCharged = 0;
 
         CanFire = false;
         Invoke(nameof(SetCanFire), fireCooldown);
