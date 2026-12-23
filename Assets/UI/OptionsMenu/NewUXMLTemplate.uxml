@@ -2,8 +2,12 @@
     <ui:VisualElement style="flex-grow: 1;">
         <ui:VisualElement name="VisualElement" style="flex-grow: 1; margin-top: 20%; margin-right: 20%; margin-bottom: 20%; margin-left: 20%; background-color: rgb(228, 228, 228);">
             <ui:Label text="Options" name="Label" style="-unity-font-style: bold; font-size: 32px;"/>
-            <ui:Slider label="Music volume" value="42" high-value="100" fill="true" data-source-type="OptionsData, Assembly-CSharp" data-source-path="MusicVolume" style="margin-right: 4px;"/>
+            <ui:Slider label="Master volume" value="42" high-value="1" fill="true" data-source-type="OptionsData, Assembly-CSharp" data-source-path="MusicVolume" name="mastervolume" style="margin-right: 4px;"/>
+            <ui:Slider label="Music volume" value="42" high-value="1" fill="true" data-source-type="OptionsData, Assembly-CSharp" data-source-path="MusicVolume" name="musicvolume" style="margin-right: 4px;"/>
             <ui:VisualElement style="flex-grow: 1;"/>
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                <ui:Button text="Close options" name="close" style="flex-grow: 1;"/>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
