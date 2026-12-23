@@ -23,7 +23,7 @@ public class Options : MonoBehaviour
 {
     OptionsData Data = new OptionsData();
 
-    Options instance;
+    public static Options instance { get; private set; }
 
     public PanelRenderer panel;
     bool Displaying = false;
@@ -71,10 +71,10 @@ public class Options : MonoBehaviour
         panel.RegisterUIReloadCallback(OnUIReload);
     }
 
-    void ToggleMenu()
+    public static void ToggleMenu()
     {
-        Displaying = !Displaying;
-        panel.gameObject.SetActive(Displaying);
+        instance.Displaying = !instance.Displaying;
+        instance.panel.gameObject.SetActive(instance.Displaying);
     }
 
     // Update is called once per frame

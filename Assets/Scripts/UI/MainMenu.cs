@@ -24,6 +24,7 @@ public class MainMenu : MonoBehaviour
         Button options = root.Query<Button>("options");
         Button exit = root.Query<Button>("exit");
 
+
         startGame.clicked += () =>
         {
             /*DOTween.To(() => FullscreenHideTransition.color,
@@ -41,7 +42,7 @@ public class MainMenu : MonoBehaviour
 
         options.clicked += () =>
         {
-
+            Options.ToggleMenu();
         };
 
         exit.clicked += () =>
