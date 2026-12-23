@@ -52,6 +52,8 @@ MonoBehaviour:
   - {fileID: 7702007194703094575, guid: d4cc4e030d7047041b32aa289893ce1d, type: 3}
   - {fileID: 7702007194703094575, guid: fd6479780606dd64cac5af7bf3ee4134, type: 3}
   - {fileID: 7702007194703094575, guid: 8a5e15a14e5c7b04e827c1646f9c13c5, type: 3}
+  unhighlightedColour: {r: 0.58431375, g: 0.6039216, b: 0.59607846, a: 1}
+  highlightedColour: {r: 1, g: 1, b: 1, a: 1}
   spriteRenderer: {fileID: 6838625896694554323}
   arrowSpriteRenderer: {fileID: 4807980460849601748}
 --- !u!61 &8373418135384502884

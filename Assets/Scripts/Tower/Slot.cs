@@ -10,8 +10,8 @@ public class Slot : MonoBehaviour
 
     public GameObject[] AvailableTowers;
 
-    Color unhighlightedColour = new Color(0.25f, 0.25f, 0.25f);
-    Color highlightedColour = new Color(0.8f, 0.8f, 0.8f);
+    public Color unhighlightedColour = new Color(0.25f, 0.25f, 0.25f);
+    public Color highlightedColour = new Color(0.8f, 0.8f, 0.8f);
 
     bool mousedOver = false;
 
