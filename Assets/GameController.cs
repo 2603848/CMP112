@@ -100,7 +100,14 @@ public class GameController : MonoBehaviour
 
         BackgroundFader.TransitionInOut(instance.LossScreen, 0.5f);
     }
-
+    public static void SetMusicVolumeImmediate(float toVolume)
+    {
+        if (instance)
+        {
+            instance.musicVolumeGlobal = toVolume;
+            instance.musicVolumeLocal = toVolume;
+        }
+    }
     static void SetMusicVolume(float toVolume)
     {
         // Set the total volume scaled by the global music volume
