@@ -48,3 +48,6 @@ Loss:
 Breathing: https://pixabay.com/sound-effects/horror-demon-breathing-619441/
 Sizzle: https://pixabay.com/sound-effects/film-special-effects-match-sizzle-01-86275/
 
+Win:
+
+Purr: https://pixabay.com/sound-effects/nature-cat-purring-28220/
