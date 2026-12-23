@@ -334,7 +334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ca583c4ab3c4c64e803982ad91d7006, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cannoner
-  FireCooldown: 1
+  FireCooldown: 0.4
   BulletPrefab: {fileID: 1794924412554145311, guid: b87386d96957a624c9fb329d203e6367, type: 3}
   CannonParent: {fileID: 5908746222846619362}
   RotationSpeed: 60
@@ -342,4 +342,4 @@ MonoBehaviour:
   DesiredForce: 10
   sprite: {fileID: -8925173719884432061, guid: 8d3352dd4c089ca4daac6cedf2d03631, type: 3}
   Name: Snowglobe
-  cost: 20
+  cost: 30

@@ -187,7 +187,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ca583c4ab3c4c64e803982ad91d7006, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cannoner
-  FireCooldown: 1
+  FireCooldown: 0.6
   BulletPrefab: {fileID: 1794924412554145311, guid: 195c5389f4afbdd41ab9279ab18cbe63, type: 3}
   CannonParent: {fileID: 0}
   RotationSpeed: 60

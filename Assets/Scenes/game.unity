@@ -662,8 +662,8 @@ MonoBehaviour:
   waveSpawner: {fileID: 1082225350}
   starSpawner: {fileID: 1018974043}
   SetupPhaseUI: {fileID: 56544154}
-  LossScreen: {fileID: 102900000, guid: d9a878c664893f148a47cd009fe2018f, type: 3}
-  WinScreen: {fileID: 102900000, guid: b20c1d5e727d1534daeb054977c2375b, type: 3}
+  LossScreen: Assets/Scenes/LossScreen.unity
+  WinScreen: Assets/Scenes/WinScreen.unity
   music: {fileID: 1172563580}
   cat: {fileID: 1766827180}
 --- !u!4 &347839766
@@ -731,67 +731,6 @@ Transform:
   - {fileID: 1909761895}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &436325381
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.8385446
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.54626894
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2135189684287823265, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5326063549093831574, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_Name
-      value: RedBauble
-      objectReference: {fileID: 0}
-    - target: {fileID: 8332511136224718267, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
-      propertyPath: m_Constraints
-      value: 7
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
 --- !u!1001 &506241693
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2031,29 +1970,93 @@ MonoBehaviour:
       EasyChance: 0.25
       MediumChance: 0.25
       HardChance: 0.25
-    NumberOfRollsPerSecondEasy: 1
-    NumberOfRollsPerSecondMedium: 1
-    NumberOfRollsPerSecondHard: 1
+    NumberOfRollsPerSecondEasy: 1.1
+    NumberOfRollsPerSecondMedium: 1.1
+    NumberOfRollsPerSecondHard: 1.1
     GrowthPerSecond: 0.01
-    difficulty: 1
     waveLengthSeconds: 30
     RandTimeBetweenEnemies: 0.2
   - enemies:
     - prefab: {fileID: 5326063549093831574, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
+      EasyChance: 0.6
+      MediumChance: 0.6
+      HardChance: 0.6
+    - prefab: {fileID: 5326063549093831574, guid: 83d7bc3ec09a452418b089986bc62947, type: 3}
+      EasyChance: 0.4
+      MediumChance: 0.4
+      HardChance: 0.4
+    NumberOfRollsPerSecondEasy: 1.1
+    NumberOfRollsPerSecondMedium: 1.1
+    NumberOfRollsPerSecondHard: 1.1
+    GrowthPerSecond: 0.02
+    waveLengthSeconds: 30
+    RandTimeBetweenEnemies: 0.2
+  - enemies:
+    - prefab: {fileID: 5326063549093831574, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
+      EasyChance: 0.5
+      MediumChance: 0.5
+      HardChance: 0.5
+    - prefab: {fileID: 5326063549093831574, guid: 83d7bc3ec09a452418b089986bc62947, type: 3}
+      EasyChance: 0.45
+      MediumChance: 0.45
+      HardChance: 0.45
+    - prefab: {fileID: 5326063549093831574, guid: 58a059a86ffd1374fa142d4d36d1617e, type: 3}
+      EasyChance: 0.05
+      MediumChance: 0.05
+      HardChance: 0.05
+    NumberOfRollsPerSecondEasy: 1.125
+    NumberOfRollsPerSecondMedium: 1.125
+    NumberOfRollsPerSecondHard: 1.125
+    GrowthPerSecond: 0.03
+    waveLengthSeconds: 30
+    RandTimeBetweenEnemies: 0.2
+  - enemies:
+    - prefab: {fileID: 5326063549093831574, guid: 70fd82548020ac645a8a6a60d2bf9c68, type: 3}
+      EasyChance: 0.2
+      MediumChance: 0.2
+      HardChance: 0.2
+    - prefab: {fileID: 5326063549093831574, guid: 83d7bc3ec09a452418b089986bc62947, type: 3}
+      EasyChance: 0.2
+      MediumChance: 0.2
+      HardChance: 0.2
+    - prefab: {fileID: 5326063549093831574, guid: 58a059a86ffd1374fa142d4d36d1617e, type: 3}
+      EasyChance: 0.2
+      MediumChance: 0.2
+      HardChance: 0.2
+    - prefab: {fileID: 5326063549093831574, guid: bb4076f389a415d4c8b85dfe22b7d23b, type: 3}
+      EasyChance: 0.1
+      MediumChance: 0.1
+      HardChance: 0.1
+    - prefab: {fileID: 5326063549093831574, guid: bb4076f389a415d4c8b85dfe22b7d23b, type: 3}
+      EasyChance: 0.1
+      MediumChance: 0.1
+      HardChance: 0.1
+    NumberOfRollsPerSecondEasy: 1.15
+    NumberOfRollsPerSecondMedium: 1.15
+    NumberOfRollsPerSecondHard: 1.15
+    GrowthPerSecond: 0.0225
+    waveLengthSeconds: 30
+    RandTimeBetweenEnemies: 0.2
+  - enemies:
+    - prefab: {fileID: 5326063549093831574, guid: f9416c1061e390a43a2c21f2c9e77a98, type: 3}
       EasyChance: 0.25
       MediumChance: 0.25
       HardChance: 0.25
-    - prefab: {fileID: 5326063549093831574, guid: 83d7bc3ec09a452418b089986bc62947, type: 3}
-      EasyChance: 0.75
-      MediumChance: 0.75
-      HardChance: 0.75
-    NumberOfRollsPerSecondEasy: 1
-    NumberOfRollsPerSecondMedium: 1
-    NumberOfRollsPerSecondHard: 1
+    - prefab: {fileID: 5326063549093831574, guid: bb4076f389a415d4c8b85dfe22b7d23b, type: 3}
+      EasyChance: 0.3
+      MediumChance: 0.3
+      HardChance: 0.3
+    - prefab: {fileID: 5326063549093831574, guid: 58a059a86ffd1374fa142d4d36d1617e, type: 3}
+      EasyChance: 0.25
+      MediumChance: 0.25
+      HardChance: 0.25
+    NumberOfRollsPerSecondEasy: 1.35
+    NumberOfRollsPerSecondMedium: 1.35
+    NumberOfRollsPerSecondHard: 1.35
     GrowthPerSecond: 0.02
-    difficulty: 1
-    waveLengthSeconds: 40
+    waveLengthSeconds: 30
     RandTimeBetweenEnemies: 0.2
+  difficulty: 1
 --- !u!4 &1093319703 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5480730747364023696, guid: 889ad6b526507914abfb1c08e75ba0a2, type: 3}
@@ -2294,111 +2297,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ParallaxScale: {x: 0.025, y: 0}
---- !u!1 &1271603975
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1271603977}
-  - component: {fileID: 1271603976}
-  m_Layer: 0
-  m_Name: Spot Light 2D
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1271603976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1271603975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
-  m_ComponentVersion: 4
-  m_LightType: 3
-  m_BlendStyleIndex: 0
-  m_Light2DProvider:
-    rid: -2
-  m_SelectionSources:
-    rid: 2649962856145223815
-  m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 0.8595647, b: 0.27987415, a: 1}
-  m_Intensity: 50
-  m_LightVolumeIntensity: 1
-  m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 0000000097a2ec3839bb9c06d33be187
-  m_LightCookieSprite: {fileID: 0}
-  m_DeprecatedPointLightCookieSprite: {fileID: 0}
-  m_LightOrder: 0
-  m_AlphaBlendOnOverlap: 0
-  m_OverlapOperation: 0
-  m_NormalMapDistance: 3
-  m_NormalMapQuality: 1
-  m_UseNormalMap: 0
-  m_ShadowsEnabled: 0
-  m_ShadowIntensity: 0.75
-  m_ShadowSoftness: 0.3
-  m_ShadowSoftnessFalloffIntensity: 0.5
-  m_ShadowVolumeIntensityEnabled: 0
-  m_ShadowVolumeIntensity: 0.75
-  m_LocalBounds:
-    m_Center: {x: 0, y: -0.00000011920929, z: 0}
-    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
-  m_PointLightInnerAngle: 52.86
-  m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0.3930006
-  m_PointLightOuterRadius: 2.1382756
-  m_ShapeLightParametricSides: 5
-  m_ShapeLightParametricAngleOffset: 0
-  m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 0.5
-  m_ShapeLightFalloffOffset: {x: 0, y: 0}
-  m_ShapePath:
-  - {x: -0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: 0.5, z: 0}
-  - {x: -0.5, y: 0.5, z: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 2649962856145223815
-      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data:
-        m_SelectedHashCode: 3
-        m_SelectedSource:
-          rid: -2
-        m_Provider2DCache:
-          rid: 2649962856145223816
-    - rid: 2649962856145223816
-      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data:
-        m_Cache: []
---- !u!4 &1271603977
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1271603975}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: 0.7929186, w: 0.6093276}
-  m_LocalPosition: {x: 7.89, y: 1.15, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 95.586}
 --- !u!1 &1271975471
 GameObject:
   m_ObjectHideFlags: 0
@@ -3731,6 +3629,10 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 4294967295
       objectReference: {fileID: 0}
+    - target: {fileID: 1315711864398154875, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
+      propertyPath: MaxHP
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 1571734324242521123, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3771,9 +3673,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3681651682415602537, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 8.145
+      objectReference: {fileID: 0}
     - target: {fileID: 3861517577433581250, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337142861910905128, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.223
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337142861910905128, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.941
+      objectReference: {fileID: 0}
+    - target: {fileID: 5896613881809526468, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5925827023205858586, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.173
       objectReference: {fileID: 0}
     - target: {fileID: 8236054007606294116, guid: fd7f59b5eabc9a94abb0e9af83cb60bb, type: 3}
       propertyPath: m_Name
@@ -3866,7 +3788,6 @@ SceneRoots:
   - {fileID: 2048102942}
   - {fileID: 1882191123}
   - {fileID: 1018974044}
-  - {fileID: 1271603977}
   - {fileID: 1583049673}
   - {fileID: 347839766}
   - {fileID: 118679035}
@@ -3879,5 +3800,4 @@ SceneRoots:
   - {fileID: 1172563581}
   - {fileID: 4076531361873956154}
   - {fileID: 1047662554}
-  - {fileID: 436325381}
   - {fileID: 842013939}

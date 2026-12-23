@@ -60,6 +60,7 @@ MonoBehaviour:
   ToColours:
   - {r: 0.47058824, g: 0.37647063, b: 0.9764706, a: 1}
   - {r: 0.16862746, g: 0.22352941, b: 0.6901961, a: 1}
+  MoneyForKill: 3
 --- !u!50 &8332511136224718267
 Rigidbody2D:
   serializedVersion: 5
@@ -117,7 +118,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2ea5cd223509f4649864f61c4df7cce2, type: 3}
   AudioPitchRandomValue: 0.2
   AudioVolumeRandomValue: 0.1
-  MaxHP: 300
+  MaxHP: 110
   healthBar: {fileID: 0}
 --- !u!114 &6826774427588995509
 MonoBehaviour:
@@ -131,7 +132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6b80576f3193c24b82713fea9916e73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 30
+  damage: 20
   CanDamageTimer: 0.2
 --- !u!58 &386123504891217702
 CircleCollider2D:
