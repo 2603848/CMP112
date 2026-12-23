@@ -40,3 +40,11 @@ Cat:
 tail swish: https://pixabay.com/sound-effects/search/swish%20tail/
 Attack whoosh: https://pixabay.com/da/sound-effects/film-og-specialeffekter-simple-whoosh-382724/
 Attack clink: https://pixabay.com/sound-effects/household-shot-glass-clink-toast-26861/
+
+End screens:
+
+Loss: 
+
+Breathing: https://pixabay.com/sound-effects/horror-demon-breathing-619441/
+Sizzle: https://pixabay.com/sound-effects/film-special-effects-match-sizzle-01-86275/
+
