@@ -11,7 +11,6 @@ public class MainMenu : MonoBehaviour
 
     public string Game;
 
-    public SpriteRenderer FullscreenHideTransition;
     public AnimationCurve FullscreenHideTransitionCurve;
 
     void MoveToGame()
@@ -27,17 +26,12 @@ public class MainMenu : MonoBehaviour
 
         startGame.clicked += () =>
         {
-            /*DOTween.To(() => FullscreenHideTransition.color,
-                x => FullscreenHideTransition.color = x, 
-                new Color(FullscreenHideTransition.color.r, FullscreenHideTransition.color.g, FullscreenHideTransition.color.b, 1.0f), 
-                0.8f).SetEase(FullscreenHideTransitionCurve);
-            */
+            // Moves the root of the tree to the left, moving all of its children with it
             DOTween.To(() => 0,
                 x => root.style.translate = new Vector3(-800 * x, 0, 0), 1.0f, 0.5f).SetEase(FullscreenHideTransitionCurve);
 
+            // Transition to the Game scene
             BackgroundFader.TransitionInOut(Game, 0.5f);
-
-            Invoke(nameof(MoveToGame), 1); 
         };
 
         options.clicked += () =>

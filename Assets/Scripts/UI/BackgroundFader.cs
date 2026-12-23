@@ -60,7 +60,8 @@ public class BackgroundFader : MonoBehaviour
         instance.TimeToTransitionOut = timeToTransitionOver;
         instance.SceneTransitionTo = SceneGoingTo;
     }
-
+    // Performs the state logic
+    // Note: not using DOTween here; transitioning the scene mid-tween can cause errors
     void DoState()
     {
         if (instance.State != TransitionState.Idle)

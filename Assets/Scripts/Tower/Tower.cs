@@ -32,6 +32,8 @@ public class Tower : MonoBehaviour
     {
         return FireCooldown;
     }
+    // Gets both possible angles to shoot at
+    // One is the shallower angle, the other the higher one
     public Tuple<float, float> GetFiringAngle(Transform target, Collider2D targetCollider, float force)
     {
 
@@ -69,9 +71,10 @@ public class Tower : MonoBehaviour
         float plus = Mathf.Atan(((v * v) + mid) / (gravity * x));
         float minus = Mathf.Atan(((v * v) - mid) / (gravity * x));
 
+        // return both angles
         return new Tuple<float, float>(plus, minus);
     }
-    // Gets the shallowest angle from a pair of angles
+    // Gets the shallowest or deepest angle from a pair of angles
     public float GetAngle(Tuple<float,float> angles, Angle angleToPick)
     {
         if (angles == null)
@@ -97,6 +100,8 @@ public class Tower : MonoBehaviour
         }
 
     }
+    // Overridable for implementing own logic on seperate towers
+    // This is the method that actually creates the bullet prefab, setting its speed and angle
     public virtual GameObject Fire(Transform target, Collider2D targetCollider, Angle angleToPick) 
     {
         GameObject spawned = GameObject.Instantiate(BulletPrefab);
@@ -109,6 +114,7 @@ public class Tower : MonoBehaviour
         float x = target.transform.position.x - spawned.transform.position.x;
         float y = target.transform.position.y - spawned.transform.position.y;
 
+        // If there's a collider, instead set the target position to the middle of that
         if (targetCollider != null)
         {
             x = targetCollider.bounds.center.x - spawned.transform.position.x;
@@ -118,7 +124,12 @@ public class Tower : MonoBehaviour
         Rigidbody2D rb = spawned.GetComponent<Rigidbody2D>();
         Tuple<float,float> pairOfPotentialAngles = GetFiringAngle(target, targetCollider, DesiredForce);
         float angle = GetAngle(pairOfPotentialAngles, angleToPick);
+
+        // Angle to heading vector
         Vector2 heading = new Vector2(Mathf.Cos(angle), -Mathf.Sin(angle));
+
+        // If it's to the left of us, we need to set the heading vector to negative
+        // as cos/sin only return values for the first quadrant
         if (x < 0)
             heading.x = -heading.x;
 
@@ -129,7 +140,7 @@ public class Tower : MonoBehaviour
     {
         Fire(target.transform, collider, angleToPick);
     }
-
+    // Rotates the cannon to the target, if there is one
     public void RotateToTarget(Transform target, Collider2D targetCollider, Angle angleToPick)
     {
         if (target && CannonParent)

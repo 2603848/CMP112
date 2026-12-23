@@ -100,6 +100,7 @@ public class GameController : MonoBehaviour
 
         BackgroundFader.TransitionInOut(instance.LossScreen, 0.5f);
     }
+    // Sets the music volume immediately, no tweening
     public static void SetMusicVolumeImmediate(float toVolume)
     {
         if (instance)
@@ -108,6 +109,7 @@ public class GameController : MonoBehaviour
             instance.musicVolumeLocal = toVolume;
         }
     }
+    // Sets the music volume as a tweened property over 0.5s
     static void SetMusicVolume(float toVolume)
     {
         // Set the total volume scaled by the global music volume
@@ -115,10 +117,9 @@ public class GameController : MonoBehaviour
 
         DOTween.defaultTimeScaleIndependent = true;
 
+        // Tween music from the current level to toVolume
         DOTween.To(() => instance.musicVolumeLocal,
         x => instance.musicVolumeLocal = x, toVolume, 0.5f).SetEase(Ease.InOutCubic);
-
-
     }
 
     static void SetState(State _state)
@@ -129,6 +130,7 @@ public class GameController : MonoBehaviour
         {
             // show UI for the start wave button
             instance.SetupPhaseUI.gameObject.SetActive(true);
+            // Toggle the snowflakes to stop spawning
             instance.starSpawner.ToggleSpawning(false);
 
             // Clear all enemy objects by doing their total health in damage
@@ -138,6 +140,7 @@ public class GameController : MonoBehaviour
                 if (healthComponent != null)
                     healthComponent.Damage(healthComponent.GetHealth());
             }
+            // Fade music out; pause game
             SetMusicVolume(0.0f);
             SetTimescale(0);
         }
@@ -145,11 +148,14 @@ public class GameController : MonoBehaviour
         {
             // hide UI for the start wave button
             instance.SetupPhaseUI.gameObject.SetActive(false);
+            // Toggle the snowflakes to start spawning again
             instance.starSpawner.ToggleSpawning(true);
+            
             if (instance.music.isPlaying == false)
                 instance.music.Play();
-            SetMusicVolume(1.0f);
 
+            // Fade music in, unpause game
+            SetMusicVolume(1.0f);
             SetTimescale(1.0f);
 
             // trigger cat move in
@@ -175,6 +181,7 @@ public class GameController : MonoBehaviour
     void Start()
     {
         instance = this;
+        // Initialise the WaveSpawner with a seed
         instance.waveSpawner.GenerateWave(12345);
 
         GameState = State.Setup;

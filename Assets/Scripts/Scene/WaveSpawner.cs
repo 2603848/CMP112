@@ -19,7 +19,6 @@ public class Wave
     // Wave growth / s, more enemies come every second
     public float GrowthPerSecond = 0.01f;
 
-
     public int waveLengthSeconds = 30;
 
     public float RandTimeBetweenEnemies = 0.2f;
@@ -173,10 +172,12 @@ public class WaveSpawner : MonoBehaviour
         int spawn = rng.Next(0, SpawnPoints.Length);
         return SpawnPoints[spawn];
     }
+    // Returns true if the current wave we're on is a valid index
     bool CanSpawnFromWave()
     {
         return GameController.GetWaveNumber() < waves.Length;
     }
+    // Spawns a random enemy, at a random spawn point
     void SpawnEnemy()
     {
         if (CanSpawnFromWave())

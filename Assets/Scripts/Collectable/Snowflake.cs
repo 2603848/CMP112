@@ -17,7 +17,9 @@ public class Snowflake : MonoBehaviour
     {
         if (rigidBody != null)
         {
+            // Add torque so that it rotates over time
             rigidBody.AddTorque(5.0f * Time.fixedDeltaTime);
+            // Clamp downwards velocity
             if (Mathf.Abs(rigidBody.linearVelocity.y) > MaxVertSpeed)
             {
                 rigidBody.linearVelocity = new Vector2(rigidBody.linearVelocity.x, MaxVertSpeed * Mathf.Sign(rigidBody.linearVelocity.y));

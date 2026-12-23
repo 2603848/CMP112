@@ -35,7 +35,6 @@ public class Star : MonoBehaviour
     void Twinkle()
     {
         animationController.Play("Twinkle");
-        Debug.Log("aaaa");
         Invoke(nameof(Twinkle), GetNextTwinkleTime());
     }
 

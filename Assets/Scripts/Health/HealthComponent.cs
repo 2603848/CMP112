@@ -74,6 +74,7 @@ public class HealthComponent : MonoBehaviour, IHasHealth
 
         float percentOfHpDone = dmg / MaxHP;
 
+        // Play random damaged sound effect, at a random pitch and volume
         float pitch = UnityEngine.Random.Range(1.0f - AudioPitchRandomValue, 1.0f + AudioPitchRandomValue);
         float volume = UnityEngine.Random.Range(DefaultVolume - AudioVolumeRandomValue, DefaultVolume + AudioVolumeRandomValue);
         AudioArrayPlayer.PlaySoundLinearLevel(audioSource, damageClips, percentOfHpDone, volume,pitch);
@@ -90,6 +91,7 @@ public class HealthComponent : MonoBehaviour, IHasHealth
                 sprite.transform.parent = null;
                 Rigidbody2D rigid = sprite.AddComponent<Rigidbody2D>();
                 rigid.includeLayers = LayerMask.GetMask("floor");
+                // Exclude everything (~0) except the floor
                 rigid.excludeLayers = (~0) & ~LayerMask.GetMask("floor");
                 rigid.freezeRotation = true;
                 rigid.linearVelocity = GetComponent<Rigidbody2D>().linearVelocity;

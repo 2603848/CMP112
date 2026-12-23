@@ -64,12 +64,14 @@ public class PlayerCannon : MonoBehaviour
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Vector2 thisPos = new Vector2(transform.position.x, transform.position.y);
 
+        // Get headinv vector between this and the mouse
         Vector2 desiredVec = thisPos - mousePos;
 
         // DeltaAngle to transform to between -180,180 rather than 0-360  
         float newZ = Mathf.DeltaAngle(0f, Quaternion.FromToRotation(thisPos, desiredVec).eulerAngles.z);
         newZ = Mathf.Clamp(newZ, MinAngle, MaxAngle);
 
+        // Perform transformation
         float moveTowards = Mathf.MoveTowardsAngle(transform.eulerAngles.z, newZ, MaxDegreesPerSec * Time.deltaTime);
         transform.localRotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, moveTowards);
 
@@ -80,17 +82,22 @@ public class PlayerCannon : MonoBehaviour
     }
     void ChargeShot()
     {
+        // Clamp AmountCharged to 0..ChargeTime
         AmountCharged = Mathf.Min(AmountCharged + Time.deltaTime, ChargeTime);
+
+        // Sample curve to get a non-linear response
         float percentCharged = chargeCurve.Evaluate(AmountCharged / ChargeTime);
 
+        // Take it as a percentage of the length of armStart to armEnd
         float change = (armEnd.transform.localPosition.x - armStart.x) * percentCharged;
 
         SetSliderPosition(new Vector2(armStart.x + change,0));
     }
     void Shoot()
     {
-        SetSliderPosition(armStart);
         float percentCharged = chargeCurve.Evaluate(AmountCharged / ChargeTime);
+        // Reset position of arm
+        SetSliderPosition(armStart);
 
         GameObject bullet = Instantiate<GameObject>(BulletPrefab);
         bullet.transform.position = BulletSpawnPoint.position;
@@ -108,6 +115,7 @@ public class PlayerCannon : MonoBehaviour
         DamageOnHit damageComponent = bullet.GetComponent<DamageOnHit>();
         damageComponent.damage += percentCharged * DamageScaleWhenCharging;
 
+        // Play random audio clip at a volume defined by the charge percent
         float volume = FiringAudioVolumeCurve.Evaluate(percentCharged) * defaultVolume;
         AudioArrayPlayer.PlaySoundLinearLevel(audioSource, FiringSounds, percentCharged, volume, 1.0f);
 

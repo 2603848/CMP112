@@ -43,6 +43,7 @@ public class Player : MonoBehaviour
     {
         Money = 0;
 
+        // Gather all the Slots together into a list so we can iterate over them for the shop interface
         slots = new List<Slot>();
         for (int i = 0; i < slotParent.transform.childCount; i++)
         {

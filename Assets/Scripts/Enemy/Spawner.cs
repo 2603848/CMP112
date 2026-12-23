@@ -17,6 +17,7 @@ public class Spawner : MonoBehaviour
     {
         
     }
+    // Spawns a random object from the prefabs list at a random SpawnPoint
     void SpawnRandom()
     {
         int randPrefabIndex = Random.Range(0, prefabs.Length);

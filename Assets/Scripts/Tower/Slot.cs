@@ -36,6 +36,7 @@ public class Slot : MonoBehaviour
     {
         return holding;
     }
+    // Assigns a Tower to the slot, disabling the slot itself
     public void Assign(Tower tower)
     {
         if (holding != null)
@@ -55,9 +56,8 @@ public class Slot : MonoBehaviour
     {
         collider = GetComponent<Collider2D>();
     }
-
-    // Update is called once per frame
-    void Update()
+    // Sets the highlight colour when moused over
+    void SetColour()
     {
         Color toColour = mousedOver ? highlightedColour : unhighlightedColour;
 
@@ -72,6 +72,12 @@ public class Slot : MonoBehaviour
         b = Mathf.Lerp(b, toColour.b, t);
 
         spriteRenderer.color = new Color(r, g, b);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        SetColour();
     }
     private void OnMouseEnter()
     {

@@ -24,15 +24,12 @@ public class DamageOnHit : MonoBehaviour
     {
         CanDamage = true;
     }
-    public void SetIFrames()
-    {
-
-    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
 
         bool collisionHasHappened = false;
 
+        // If the collided object's tag is Enemy, and we are Player
         if (collision.gameObject.CompareTag("TeamEnemy"))
         {
             if (this.gameObject.CompareTag("TeamPlayer"))
@@ -40,6 +37,7 @@ public class DamageOnHit : MonoBehaviour
                 collisionHasHappened = true;
             }
         }
+        // If the collided object's tag is Player, and we are Enemy
         if (collision.gameObject.CompareTag("TeamPlayer"))
         {
             if (this.gameObject.CompareTag("TeamEnemy"))
@@ -57,6 +55,7 @@ public class DamageOnHit : MonoBehaviour
                 {
                     health.Damage(damage);
                     CanDamage = false;
+                    // Allow damage to happen again once CanDamageTimer amount of time has passed
                     this.Invoke(nameof(ResetDamageTimer), CanDamageTimer);
                 }
             }

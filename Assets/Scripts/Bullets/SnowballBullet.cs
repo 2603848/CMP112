@@ -13,10 +13,11 @@ public class SnowballBullet : Bullet
     void Start()
     {
         Vector3 to = pivot.transform.localScale;
-        Vector3 from = new Vector3(0,0 , 0);
+        Vector3 from = new Vector3(0,0,0);
 
         pivot.transform.localScale = from;
 
+        // Scale from 0,0,0 to the scale set in the prefab
         tweenScale = DOTween.To(() => from,
              x => pivot.transform.localScale = x, to, 0.1f).SetEase(Ease.InOutCubic);
 

@@ -61,13 +61,15 @@ public class Options : MonoBehaviour
             GameObject.Destroy(this.gameObject);
         }
 
-        // Initial value
+        // Initial values
         Data.MusicVolume = 0.5f;
         Data.MasterVolume = 1.0f;
 
         panel.gameObject.SetActive(false);
+
         instance = this;
         DontDestroyOnLoad(this.gameObject);
+
         panel.RegisterUIReloadCallback(OnUIReload);
     }
 
