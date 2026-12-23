@@ -9,7 +9,7 @@ public class EndSceneUI : MonoBehaviour
 
     public PanelRenderer panel;
 
-    public SceneAsset MainMenu;
+    public string MainMenu;
 
     void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
     {

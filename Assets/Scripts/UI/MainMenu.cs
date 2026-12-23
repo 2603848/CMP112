@@ -9,14 +9,14 @@ public class MainMenu : MonoBehaviour
 {
     public PanelRenderer panel;
 
-    public SceneAsset Game;
+    public string Game;
 
     public SpriteRenderer FullscreenHideTransition;
     public AnimationCurve FullscreenHideTransitionCurve;
 
     void MoveToGame()
     {
-        SceneManager.LoadScene(Game.name, LoadSceneMode.Single);
+        SceneManager.LoadScene(Game, LoadSceneMode.Single);
     }
     void OnUIReload(PanelRenderer panelRenderer, VisualElement root, int version)
     {

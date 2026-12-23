@@ -29,8 +29,8 @@ public class GameController : MonoBehaviour
 
     int currentWave = 0;
 
-    public SceneAsset LossScreen;
-    public SceneAsset WinScreen;
+    public string LossScreen;
+    public string WinScreen;
 
 
     State state;

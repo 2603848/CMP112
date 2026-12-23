@@ -26,7 +26,7 @@ public class BackgroundFader : MonoBehaviour
         TransitioningOut
     }
     TransitionState State;
-    SceneAsset SceneTransitionTo;
+    string SceneTransitionTo;
     public AnimationCurve TransitionCurve;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -53,7 +53,7 @@ public class BackgroundFader : MonoBehaviour
             root.style.backgroundColor = new Color(255, 0, 0, 0);
         }
     }
-    public static void TransitionInOut(SceneAsset SceneGoingTo, float timeToTransitionOver)
+    public static void TransitionInOut(string SceneGoingTo, float timeToTransitionOver)
     {
         instance.State = TransitionState.TransitioningOut;
         instance.Timer = 0.0f;
@@ -82,7 +82,7 @@ public class BackgroundFader : MonoBehaviour
             if (alpha >= 1.0f)
             {
                 instance.State = TransitionState.TransitioningIn;
-                SceneManager.LoadScene(instance.SceneTransitionTo.name);
+                SceneManager.LoadScene(SceneTransitionTo);
                 Timer = 0;
 
                 // We need to skip a few frames to get the deltaTime to stabilise again after its loaded the scene (due to load time); this should be unnoticable anyway

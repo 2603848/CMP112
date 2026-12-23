@@ -729,7 +729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   panel: {fileID: 1683226464}
-  Game: {fileID: 102900000, guid: 1d2dcac7647ee124885949618230091d, type: 3}
+  Game: Assets/Scenes/game.unity
   FullscreenHideTransition: {fileID: 426676072}
   FullscreenHideTransitionCurve:
     serializedVersion: 2

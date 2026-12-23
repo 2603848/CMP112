@@ -540,7 +540,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   panel: {fileID: 1393736214}
-  MainMenu: {fileID: 102900000, guid: b8b1811a2343d8345ac6286c5462f924, type: 3}
+  MainMenu: Assets/Scenes/MainMenu.unity
 --- !u!4 &808102559
 Transform:
   m_ObjectHideFlags: 0
