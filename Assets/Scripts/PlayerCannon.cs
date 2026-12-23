@@ -144,11 +144,11 @@ public class PlayerCannon : MonoBehaviour
         // if we are in a current wave 
         if (GameController.GameState == GameController.State.Wave)
         { 
-            if (Input.GetMouseButton(0) && CanFire)
+            if ((Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space)) && CanFire)
             {
                 ChargeShot();
             }
-            if (Input.GetMouseButtonUp(0) && AmountCharged > 0.0001f)
+            if ((Input.GetMouseButtonUp(0) || Input.GetKeyUp(KeyCode.Space)) && AmountCharged > 0.0001f)
             {
                 Shoot();
             }
