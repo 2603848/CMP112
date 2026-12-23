@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Android;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms;
 using UnityEngine.UIElements;
 using static UnityEngine.Rendering.DebugUI;
 
@@ -26,6 +27,9 @@ public class GameController : MonoBehaviour
     public PanelRenderer SetupPhaseUI;
 
     float Timescale = 1.0f;
+
+    float musicVolumeLocal = 0.0f;
+    float musicVolumeGlobal = 1.0f;
 
     int currentWave = 0;
 
@@ -97,6 +101,19 @@ public class GameController : MonoBehaviour
         BackgroundFader.TransitionInOut(instance.LossScreen, 0.5f);
     }
 
+    static void SetMusicVolume(float toVolume)
+    {
+        // Set the total volume scaled by the global music volume
+        toVolume *= instance.musicVolumeGlobal;
+
+        DOTween.defaultTimeScaleIndependent = true;
+
+        DOTween.To(() => instance.musicVolumeLocal,
+        x => instance.musicVolumeLocal = x, toVolume, 0.5f).SetEase(Ease.InOutCubic);
+
+
+    }
+
     static void SetState(State _state)
     {
         instance.state = _state;
@@ -114,7 +131,7 @@ public class GameController : MonoBehaviour
                 if (healthComponent != null)
                     healthComponent.Damage(healthComponent.GetHealth());
             }
-
+            SetMusicVolume(0.0f);
             SetTimescale(0);
         }
         if (GameState == State.Wave)
@@ -122,9 +139,9 @@ public class GameController : MonoBehaviour
             // hide UI for the start wave button
             instance.SetupPhaseUI.gameObject.SetActive(false);
             instance.starSpawner.ToggleSpawning(true);
-
-            instance.music.time = 0;
-            instance.music.Play();
+            if (instance.music.isPlaying == false)
+                instance.music.Play();
+            SetMusicVolume(1.0f);
 
             SetTimescale(1.0f);
 
@@ -163,5 +180,7 @@ public class GameController : MonoBehaviour
     void Update()
     {
         Time.timeScale = Timescale;
+
+        music.volume = instance.musicVolumeLocal;
     }
 }
