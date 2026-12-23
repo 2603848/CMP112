@@ -59,6 +59,7 @@ public class Options : MonoBehaviour
         if (instance)
         {
             GameObject.Destroy(this.gameObject);
+            return;
         }
 
         // Initial values
@@ -68,6 +69,7 @@ public class Options : MonoBehaviour
         panel.gameObject.SetActive(false);
 
         instance = this;
+
         DontDestroyOnLoad(this.gameObject);
 
         panel.RegisterUIReloadCallback(OnUIReload);
